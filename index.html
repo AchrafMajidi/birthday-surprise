@@ -316,17 +316,6 @@ blockquote::before{content:"\201C";font-size:3em;color:var(--gold);opacity:.4;po
 .ribbon::before{right:100%}
 .ribbon::after{left:100%;transform:scaleX(-1)}
 
-/* ===== HISTORICAL PARALLAX SECTION ===== */
-.hist-banner{
-  background:linear-gradient(135deg,#0d0804,#1a0a04);
-  border:1px solid #c8960c44;border-radius:4px;padding:28px 24px;
-  position:relative;overflow:hidden;
-}
-.hist-banner::before{
-  content:"";position:absolute;inset:0;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.1'/%3E%3C/svg%3E");
-  opacity:.4;pointer-events:none;
-}
 
 /* ===== FOOTER ===== */
 footer{
@@ -354,7 +343,13 @@ body{
   background:#100b18;
   color:var(--parchment);
   font-family:Inter,Arial,sans-serif;
+  font-size:19px;
 }
+.sm,.dark .sm{font-size:.92em;line-height:1.7}
+.chapter-label{font-size:.76em}
+.ribbon{font-size:.75em}
+.fl{height:250px}
+.fa,.fb{overflow-y:auto}
 body::before{opacity:.13;mix-blend-mode:screen}
 #bg{opacity:.7}
 #sp{height:3px;background:linear-gradient(90deg,#e77b9b,#ffe2ae,#a88bff);box-shadow:0 0 16px #e77b9b99}
@@ -374,6 +369,34 @@ body::before{opacity:.13;mix-blend-mode:screen}
     radial-gradient(ellipse at 15% 80%,#e77b9b13,transparent 38%),
     linear-gradient(145deg,#120d19,#1c1323 60%,#120d19);
 }
+.book-page.marrakech-page::before{
+  background:
+    linear-gradient(180deg,#100b18ba,#100b18e8 55%,#100b18f0),
+    url("marrakech-background.jpg") center top / cover no-repeat;
+}
+.book-page.year-page::before{
+  background:
+    linear-gradient(180deg,#100b18ba,#100b18e8 55%,#100b18f0),
+    url("birthday-mars.jpg") center top / cover no-repeat;
+}
+.people-page .card{background:#160f20eb}
+.people-page .person-card{padding:0;overflow:hidden}
+.person-card .portrait{display:block;width:100%;height:230px;object-fit:cover;object-position:center 25%}
+.person-card .person-content{padding:22px}
+.film-card .film-art{
+  display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;
+  margin-bottom:18px;border:1px solid #e7b87455;border-radius:10px;
+}
+.marrakech-page .card{background:#160f20e8}
+.mountain-day{
+  position:relative;overflow:hidden;margin-top:28px;padding:38px;
+  border:1px solid #e7b87488;border-radius:20px;
+  background:
+    linear-gradient(110deg,#100b18ec,#100b18ba),
+    url("mountain-background.jpg") center / cover no-repeat;
+  box-shadow:0 18px 45px #05020b77;
+}
+.mountain-day p{max-width:680px}
 .book-page h1,.book-page h2,.book-page.dark h1,.book-page.dark h2{color:#fff1f5}
 .book-page.dark h2{color:var(--gold-light);text-shadow:0 0 32px #e7b87438}
 .book-page .subtitle,.book-page.dark .subtitle{color:#d7c2d0}
@@ -399,13 +422,12 @@ body::before{opacity:.13;mix-blend-mode:screen}
 .tl b{color:#ffabc2}
 .hl,.dark .hl{background:linear-gradient(135deg,#e77b9b1c,#e7b8740b);border-color:#e77b9b99}
 .yb{background:#e7b874;color:#211629;border-radius:999px}
-.frame-card,.hist-banner{
+.frame-card{
   background:linear-gradient(145deg,#24172c,#120d19);
   border:1px solid #e7b87455;border-radius:18px;
   box-shadow:0 16px 42px #05020b66,inset 0 0 50px #e7b87408;
 }
 .hist-era{color:#ffabc2;border-color:#e77b9b;border-radius:999px}
-.hist-banner::before{opacity:.2}
 .lt{color:#fff1f5}
 blockquote{color:#e5ccda}
 #gate{
@@ -426,18 +448,6 @@ blockquote{color:#e5ccda}
   box-shadow:0 0 45px #e77b9b55,0 10px 28px #0007;
   animation:glow-btn 3s ease-in-out infinite;
 }
-#chapter-nav{
-  position:fixed;top:12px;left:14px;z-index:55;
-  display:flex;align-items:center;gap:4px;max-width:calc(100vw - 120px);
-  padding:6px;border:1px solid #e7b87444;border-radius:999px;
-  background:#160f20d9;backdrop-filter:blur(14px);box-shadow:0 8px 26px #05020b44;
-}
-#chapter-nav a{
-  color:#f7edf0;text-decoration:none;padding:7px 11px;border-radius:999px;
-  font:600 11px/1 Inter,Arial,sans-serif;letter-spacing:.04em;white-space:nowrap;
-  transition:background .2s,color .2s;
-}
-#chapter-nav a:hover,#chapter-nav a:focus-visible{background:#e7b874;color:#211629;outline:none}
 #hero{
   min-height:100svh;
   background:
@@ -457,7 +467,24 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
 .fa{background:#261a30;color:var(--parchment)}
 .fa b{color:var(--gold-light)}
 .fb{background:linear-gradient(135deg,#e77b9b,#e7b874);color:#211629}
-#rg{accent-color:#e77b9b}
+#rg{
+  appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:12px 0 0;
+  background:transparent;cursor:grab;
+}
+#rg:active{cursor:grabbing}
+#rg:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px;border-radius:8px}
+#rg::-webkit-slider-runnable-track{height:8px;background:#d7c2d066;border-radius:999px}
+#rg::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:38px;height:38px;margin-top:-15px;
+  border:3px solid #fff1d2;border-radius:50%;background:#e77b9b;
+  box-shadow:0 0 18px #e77b9b99,0 3px 10px #0008;
+}
+#rg::-moz-range-track{height:8px;background:#d7c2d066;border-radius:999px}
+#rg::-moz-range-thumb{
+  box-sizing:border-box;width:38px;height:38px;border:3px solid #fff1d2;
+  border-radius:50%;background:#e77b9b;box-shadow:0 0 18px #e77b9b99,0 3px 10px #0008;
+}
+.slider-years{display:flex;justify-content:space-between;color:var(--gold-light);font-size:.85em}
 #ty{color:var(--gold-light)!important}
 .c{background:linear-gradient(90deg,#a84166,#ffabc2,#a84166);border-radius:8px}
 .c::before{background:radial-gradient(#fff 8%,#ffe2ae 48%,#ff7b5c);box-shadow:0 0 25px #ffe2ae,0 0 55px #ff7b5c55}
@@ -474,8 +501,7 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
 #music-status a{color:var(--gold-light)}
 @media(max-width:600px){
   .book-page,.book-page.dark{padding:82px 20px}
-  #chapter-nav{top:auto;bottom:10px;left:50%;transform:translateX(-50%);max-width:calc(100vw - 24px)}
-  #chapter-nav a{padding:8px 9px;font-size:10px}
+  .mountain-day{padding:26px 20px}
   #music-status{top:10px;left:10px;right:10px;max-width:none}
 }
 @media(prefers-reduced-motion:reduce){
@@ -499,7 +525,7 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <span style="--d:0.75s;height:60%"></span>
   </div>
   <p style="color:#c8a870;font-style:italic;max-width:420px;line-height:1.65;margin:0 0 32px">
-    Open her story and let her song begin in the background.
+    Open your story and let the music accompany you.
   </p>
   <button class="enter-btn" id="en">📖 &nbsp;Open the Book</button>
   <p style="color:#6b4c2a;font-size:.8em;margin-top:24px;letter-spacing:.08em">The Day You Arrived ♪</p>
@@ -508,12 +534,6 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
 <div id="music-status" role="status" hidden>
   <span id="music-status-text"></span> <a href="#ms">Music controls</a>
 </div>
-<nav id="chapter-nav" aria-label="Story navigation">
-  <a href="#hero">Cover</a>
-  <a href="#you">Her story</a>
-  <a href="#love-note">Us</a>
-  <a href="#ls">The letter</a>
-</nav>
 
 <!-- ===== HERO ===== -->
 <header class="hero" id="hero">
@@ -547,8 +567,8 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
         <div class="sm">Years of wisdom, wonder, and warmth — that's you.</div>
       </div>
       <div class="card">
-        <span class="num">~37,000</span>
-        <div class="sm">Cups of tea or coffee the world has shared over your lifetime (statistically speaking).</div>
+        <span class="num">4</span>
+        <div class="sm">Seasons returning each year since you arrived.</div>
       </div>
       <div class="card">
         <span class="num">8,400+</span>
@@ -592,19 +612,11 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
         <span class="sm">In August 2003, Mars made its closest approach to Earth in 60,000 years — blazing red in the summer sky. Spirit and Opportunity were launched toward it. The cosmos celebrated your pending arrival.</span>
       </div>
     </div>
-    <div class="divider">— ✦ —</div>
-    <div class="hist-banner">
-      <div class="chapter-label" style="color:var(--gold)">December 13, 2003 — Two days after your birth</div>
-      <h2 style="font-size:1.6em;color:var(--gold-light);margin:.1em 0 .4em">Saddam Hussein Was Captured</h2>
-      <p style="color:#c8a870;line-height:1.75;margin:0">
-        Hidden in a narrow underground hole in ad-Dawr, near Tikrit, the deposed Iraqi dictator was pulled from the earth by American forces — a dishevelled, bearded old man, far from the tyrant who had ruled with iron. The world broke into headlines. You were 48 hours old, blissfully unaware. That is the kind of week you chose to arrive in.
-      </p>
-    </div>
   </div>
 </section>
 
 <!-- ===== CHAPTER 3: MOROCCO ===== -->
-<section class="book-page rv">
+<section class="book-page rv marrakech-page">
   <div class="w">
     <span class="ribbon">Chapter III</span>
     <span class="chapter-label">Marrakech · That Week</span>
@@ -617,6 +629,12 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
       <span class="yb">December 11, 2003</span><br>
       <b>Your Birth Day</b><br>
       <span class="sm">On that Thursday, King Mohammed VI was leading Morocco through a transformative period — the new Family Code (Moudawwana) that would grant women unprecedented rights was being debated in parliament. You were born into a country on the cusp of change.</span>
+    </div>
+    <div class="mountain-day">
+      <span class="chapter-label">11 December · A beautiful coincidence</span>
+      <h2>Born on International Mountain Day</h2>
+      <p>Your birthday shares its date with a day dedicated to the world's mountains and the people and nature they sustain. Even more special: the first International Mountain Day was observed in 2003, the very year you arrived.</p>
+      <p>With the High Atlas rising beyond Marrakech, it feels like your story began under the watch of something truly extraordinary.</p>
     </div>
   </div>
 </section>
@@ -663,19 +681,19 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <div class="card music-card">
       <div class="music-heading">
         <span class="chapter-label">A little note, set to music</span>
-        <p>Her song accompanies the story. Use the controls below to pause or play it.</p>
+        <p>Your song accompanies the story. Use the controls below to pause or play it.</p>
       </div>
       <audio id="birthday-song" controls loop preload="none" src="song.mp3" aria-label="The Day You Arrived"></audio>
     </div>
     <div class="divider">— ✦ —</div>
     <div class="g">
       <div class="card" style="background:#0005;border-color:#c8960c44;color:var(--parchment)">
-        <b style="color:var(--gold)">🎧 Her song</b><br>
+        <b style="color:var(--gold)">🎧 Your song</b><br>
         <span class="sm" style="color:#c8a870">“The Day You Arrived” plays while you explore the rest of the story.</span>
       </div>
       <div class="card" style="background:#0005;border-color:#c8960c44;color:var(--parchment)">
-        <b style="color:var(--gold)">💌 Made for her</b><br>
-        <span class="sm" style="color:#c8a870">A song title that sounds like the first page of her story—and a reminder that her arrival changed your world too.</span>
+        <b style="color:var(--gold)">💌 Made for you</b><br>
+        <span class="sm" style="color:#c8a870">A song title that sounds like the first page of your story—and a reminder that your arrival changed my world too.</span>
       </div>
     </div>
   </div>
@@ -701,18 +719,36 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <h2>Films Playing in Your First Days</h2>
     <p class="subtitle" style="color:#c8a870">The silver screen was glowing as you arrived.</p>
     <div class="g">
-      <div class="card frame-card">🎬 <b style="color:var(--gold)">The Last Samurai</b><br><span class="sm" style="color:#c8a870">Tom Cruise's epic had just opened — honour, sacrifice, and the clash of old and new worlds. A film for a child born in a pivotal era.</span></div>
-      <div class="card frame-card">💍 <b style="color:var(--gold)">The Return of the King</b><br><span class="sm" style="color:#c8a870">Arrived in cinemas on 17 December — just six days after you. It swept 11 Oscars, including Best Picture. It was a great year for grand finales and new beginnings.</span></div>
-      <div class="card frame-card">🎄 <b style="color:var(--gold)">Love Actually</b><br><span class="sm" style="color:#c8a870">Still warming cinemas that winter with its belief that love, in all its messy forms, is everywhere — which feels right.</span></div>
-      <div class="card frame-card">🧝 <b style="color:var(--gold)">Elf</b><br><span class="sm" style="color:#c8a870">Will Ferrell in full festive chaos. December 2003 had a sense of humour.</span></div>
-      <div class="card frame-card">🏔️ <b style="color:var(--gold)">Master and Commander</b><br><span class="sm" style="color:#c8a870">Russell Crowe commanding the high seas — an epic of duty and adventure.</span></div>
-      <div class="card frame-card">🕵️ <b style="color:var(--gold)">Something's Gotta Give</b><br><span class="sm" style="color:#c8a870">Jack Nicholson and Diane Keaton. That winter also had romance — just like this capsule.</span></div>
+      <div class="card frame-card film-card">
+        <img class="film-art" src="film-last-samurai.jpg" alt="The Last Samurai film cover">
+        🎬 <b style="color:var(--gold)">The Last Samurai</b><br><span class="sm" style="color:#c8a870">Tom Cruise's epic had just opened — honour, sacrifice, and the clash of old and new worlds. A film for a child born in a pivotal era.</span>
+      </div>
+      <div class="card frame-card film-card">
+        <img class="film-art" src="film-return-of-the-king.jpg" alt="The Return of the King film cover">
+        💍 <b style="color:var(--gold)">The Return of the King</b><br><span class="sm" style="color:#c8a870">Arrived in cinemas on 17 December — just six days after you. It swept 11 Oscars, including Best Picture. It was a great year for grand finales and new beginnings.</span>
+      </div>
+      <div class="card frame-card film-card">
+        <img class="film-art" src="film-love-actually.jpg" alt="Love Actually film cover">
+        🎄 <b style="color:var(--gold)">Love Actually</b><br><span class="sm" style="color:#c8a870">Still warming cinemas that winter with its belief that love, in all its messy forms, is everywhere — which feels right.</span>
+      </div>
+      <div class="card frame-card film-card">
+        <img class="film-art" src="film-elf.jpg" alt="Elf film cover">
+        🧝 <b style="color:var(--gold)">Elf</b><br><span class="sm" style="color:#c8a870">Will Ferrell in full festive chaos. December 2003 had a sense of humour.</span>
+      </div>
+      <div class="card frame-card film-card">
+        <img class="film-art" src="film-master-and-commander.jpg" alt="Master and Commander film cover">
+        🏔️ <b style="color:var(--gold)">Master and Commander</b><br><span class="sm" style="color:#c8a870">Russell Crowe commanding the high seas — an epic of duty and adventure.</span>
+      </div>
+      <div class="card frame-card film-card">
+        <img class="film-art" src="film-somethings-gotta-give.jpg" alt="Something's Gotta Give film cover">
+        🕵️ <b style="color:var(--gold)">Something's Gotta Give</b><br><span class="sm" style="color:#c8a870">Jack Nicholson and Diane Keaton. That winter also had romance — just like this capsule.</span>
+      </div>
     </div>
   </div>
 </section>
 
 <!-- ===== CHAPTER 8: BORN THE SAME YEAR ===== -->
-<section class="book-page rv">
+<section class="book-page rv year-page">
   <div class="w">
     <span class="ribbon">Chapter VIII</span>
     <span class="chapter-label">Born the Same Year</span>
@@ -723,13 +759,45 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
 </section>
 
 <!-- ===== CHAPTER 9: FAMOUS BIRTHDAYS ===== -->
-<section class="book-page dark rv">
+<section class="book-page dark rv people-page">
   <div class="w">
     <span class="ribbon" style="background:var(--gold);color:#1a0a04">Chapter IX</span>
     <span class="chapter-label">Stars Born on Your Day</span>
     <h2>Your 11 December Star Club</h2>
-    <p class="subtitle" style="color:#c8a870">Famous souls who share your exact birthday.</p>
+    <p class="subtitle" style="color:#c8a870">Famous souls who share your birthday, each with a story of their own.</p>
     <div class="g" id="sb"></div>
+  </div>
+</section>
+
+<!-- ===== IN REMEMBRANCE ===== -->
+<section class="book-page rv">
+  <div class="w">
+    <span class="ribbon">A moment of remembrance</span>
+    <span class="chapter-label">11 December · Across the years</span>
+    <h2>Lives Remembered on This Day</h2>
+    <p class="subtitle">A quiet tribute to a few remarkable people whose lives ended on 11 December, in different years.</p>
+    <div class="g">
+      <article class="card">
+        <span class="yb">11 December 1964</span><br>
+        <b>Sam Cooke</b>
+        <p class="sm">An American singer and songwriter whose voice helped shape soul music and left a lasting mark on generations of artists.</p>
+      </article>
+      <article class="card">
+        <span class="yb">11 December 1965</span><br>
+        <b>Rafael Hernández Marín</b>
+        <p class="sm">A Puerto Rican songwriter whose compositions became enduring favourites across Latin America.</p>
+      </article>
+      <article class="card">
+        <span class="yb">11 December 2012</span><br>
+        <b>Ravi Shankar</b>
+        <p class="sm">An Indian sitar virtuoso and composer who introduced listeners around the world to the richness of Indian classical music.</p>
+      </article>
+      <article class="card">
+        <span class="yb">11 December 2012</span><br>
+        <b>Galina Vishnevskaya</b>
+        <p class="sm">A celebrated Russian soprano whose performances brought opera to audiences across the world.</p>
+      </article>
+    </div>
   </div>
 </section>
 
@@ -775,13 +843,14 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <span class="ribbon">Chapter XII</span>
     <span class="chapter-label">Time Machine</span>
     <h2>Slide Through Your Life</h2>
-    <p class="subtitle">Drag from 2003 to now.</p>
+    <p class="subtitle">Drag the glowing circle to travel from 2003 to today.</p>
     <div class="card" id="tm">
       <div id="ty" style="font:900 80px/1 'Cinzel Decorative',serif;color:var(--gold)">2003</div>
       <div class="pf" style="font-size:1.4em;margin:8px 0;color:var(--sepia-dark)" id="ta"></div>
       <div id="tt" style="color:var(--ink-faded);font-style:italic"></div>
     </div>
-    <input type="range" id="rg" min="2003" max="2026" value="2003">
+    <input type="range" id="rg" min="2003" max="2026" value="2003" aria-label="Choose a year in your life">
+    <div class="slider-years" aria-hidden="true"><span>2003</span><span id="slider-end-year"></span></div>
   </div>
 </section>
 
@@ -793,11 +862,15 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <h2>What Makes You, You</h2>
     <p class="subtitle">The details no timeline can measure—and the moments I want to keep forever.</p>
     <div class="section-ornament">✦ ❦ ✦</div>
+    <div class="card hl">
+      <span class="chapter-label">Lamia &amp; Achraf</span>
+      <h3>Your Name, My Favourite Word</h3>
+      <p>Lamia: five letters, and yet they hold so much of what makes my world brighter. Your name is my favourite part of this story, and loving you is my favourite chapter.</p>
+    </div>
     <div class="g" id="adore-cards"></div>
     <div class="divider">— ✦ —</div>
-    <span class="chapter-label">Our little time capsule</span>
+    <span class="chapter-label">Our story, still unfolding</span>
     <div class="g" id="memory-cards"></div>
-    <p class="sm" style="text-align:center;margin-top:24px">Make this chapter yours: add your own details and shared memories in the personalization section near the bottom of this file.</p>
   </div>
 </section>
 
@@ -834,23 +907,23 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
 <script>
 /* ===== PERSONALIZE HERE ===== */
 const C={
-  her:"Birthday Queen",
-  me:"Your Name",
+  her:"Lamia",
+  me:"Achraf",
   birth:"2003-12-11",
   city:"Marrakech",
   exact:null,
   wish:"Happy birthday, my love. May this year hold every dream you've dared to dream. You are my favourite story.",
-  letter:"On the day you were born,\nMarrakech was waking beneath the Atlas,\nMorocco was becoming itself,\nand a new story began.\n\nSomewhere in the Red City,\nthe best thing that would ever happen to me\nhad just arrived.\n\nHappy birthday, my love.\nI am so very glad you exist.\n\n— Your Name",
+  letter:"My dearest Lamia,\n\nOn the day you were born,\nMarrakech was waking beneath the Atlas,\nand a beautiful new story began.\n\nSomewhere in the Red City,\nthe best thing that would ever happen to me\nhad just arrived.\n\nHappy birthday, my love.\nI am so very glad you exist.\n\nWith all my love,\nAchraf",
   adored:[
-    ["Your laugh","Add the little detail about her laugh that always makes you smile."],
-    ["Your kind heart","Write about a small, specific way she makes people feel cared for."],
-    ["The way you see the world","Add one of her quirks, passions, or brilliant little habits."],
-    ["My favourite ordinary moment","Describe something simple you love doing together."]
+    ["Your laugh","The sound of your happiness is one of my favourite things."],
+    ["Your kind heart","The warmth you bring into the world makes it a brighter place."],
+    ["The way you see the world","There is something special about seeing life through your eyes."],
+    ["The little moments","Even an ordinary day feels special when I get to share it with you."]
   ],
   memories:[
-    ["A day I'll always remember","Add the date and a few words about a moment you shared."],
-    ["Our favourite place","Add the place you return to—and what makes it yours."],
-    ["The moment I knew","Write the story behind a moment that means a lot to you."]
+    ["Every chapter","The moments we share are my favourite kind of story."],
+    ["Wherever we are","The place matters less than having you beside me."],
+    ["All the pages ahead","I look forward to making more memories with you."]
   ]
 };
 /* ========================== */
@@ -905,7 +978,7 @@ $('#en').onclick=()=>{
 /* ===== DATE MATH ===== */
 $('#sub').textContent=daysUntilBirthday===0
   ?'Today you turn '+age+'. Happy birthday, my love!'
-  :'The day '+C.her+' arrived. Turning '+upcomingAge+' in '+daysUntilBirthday+' day'+(daysUntilBirthday===1?'':'s')+'.';
+  :'The day you arrived, '+C.her+'. You turn '+upcomingAge+' in '+daysUntilBirthday+' day'+(daysUntilBirthday===1?'':'s')+'.';
 
 /* ===== NUMBERS ===== */
 const NM=[
@@ -949,7 +1022,7 @@ function renderPersonalCards(selector,entries,eyebrow){
   });
 }
 renderPersonalCards('#adore-cards',C.adored,'I love');
-renderPersonalCards('#memory-cards',C.memories,'Remember when');
+renderPersonalCards('#memory-cards',C.memories,'For us');
 
 const ex=C.exact;
 $('#ws').textContent=ex?'The real reading for '+C.city+' that day.':'Typical December conditions in '+C.city+'—seasonal context, not a verified reading for your birth date.';
@@ -971,10 +1044,8 @@ tl('#wo',[
   ["8 December","Mick Jagger was awarded a knighthood, becoming Sir Mick. Rock and roll met royalty."],
   ["10 December","Iranian lawyer Shirin Ebadi received the Nobel Peace Prize in Oslo — the first Muslim woman to win it."],
   ["11 December","You were born. The world's most important event of the week."],
-  ["13 December","Saddam Hussein, the former Iraqi dictator, was captured hiding in a hole in the ground near Tikrit. The world exhaled."],
   ["13 December","'Hey Ya!' by OutKast remained at No. 1 — the soundtrack to your first week."],
   ["17 December","The Lord of the Rings: The Return of the King opened globally and went on to win 11 Academy Awards."],
-  ["20 December","The first same-sex marriages in New Jersey began being legally recognised — a step toward a more equal world for the next generation."],
 ]);
 
 $('#fc').innerHTML=[
@@ -1024,9 +1095,21 @@ function tm(y){
   $('#tt').textContent=TM[k];
 }
 $('#rg').max=now.getFullYear();
+$('#slider-end-year').textContent=now.getFullYear();
 $('#rg').oninput=e=>tm(+e.target.value);tm(2003);
 
 /* ===== STARS BORN ===== */
+const portraits={
+  'Robert Koch':'person-robert-koch.jpg',
+  'Hector Berlioz':'person-hector-berlioz.jpg',
+  'Naguib Mahfouz':'person-naguib-mahfouz.jpg',
+  'Rita Moreno':'person-rita-moreno.jpg',
+  'Brenda Lee':'person-brenda-lee.jpg',
+  'Jermaine Jackson':'person-jermaine-jackson.jpg',
+  'Nikki Sixx':'person-nikki-sixx.jpg',
+  'Rider Strong':'person-rider-strong.jpg',
+  'Hailee Steinfeld':'person-hailee-steinfeld.jpg'
+};
 $('#sb').innerHTML=[
   [1843,'Robert Koch','Discovered the tuberculosis bacterium and won the Nobel Prize in Medicine. A scientist-doctor born on your day.',1],
   [1803,'Hector Berlioz','French Romantic composer of the Symphonie fantastique — a visionary who heard music others couldn’t imagine.'],
@@ -1037,7 +1120,13 @@ $('#sb').innerHTML=[
   [1958,'Nikki Sixx','Bassist and co-founder of Mötley Crüe — born with music in his veins.'],
   [1979,'Rider Strong','Actor from Boy Meets World — TV royalty of the 90s.'],
   [1996,'Hailee Steinfeld','Oscar-nominated actress and singer. Talented beyond measure, like someone else I know.'],
-].map(x=>`<div class="card${x[3]?' hl':''}"><span class="yb">${x[0]}</span><br><b>${x[1]}</b><br><span class="sm">${x[2]}</span></div>`).join('');
+].map(x=>{
+  return `<article class="card person-card${x[3]?' hl':''}">
+    <img class="portrait" src="${portraits[x[1]]}" alt="Portrait of ${x[1]}" loading="lazy">
+    <div class="person-content"><span class="yb">${x[0]}</span><br><b>${x[1]}</b><br><span class="sm">${x[2]}</span>
+    </div>
+  </article>`;
+}).join('');
 
 /* ===== ORION ===== */
 const OR=[
