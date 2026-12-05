@@ -24,6 +24,7 @@ body{
   overflow-x:hidden;
   position:relative;
 }
+body.book-locked{overflow:hidden}
 /* Parchment noise texture overlay */
 body::before{
   content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
@@ -433,7 +434,7 @@ blockquote{color:#e5ccda}
 #gate{
   background:
     radial-gradient(ellipse at 50% 48%,#3b2448 0%,#18101f 42%,#0d0812 100%);
-  overflow:hidden;
+  justify-content:safe center;overflow-y:auto;
 }
 #gate::before{
   content:"";position:absolute;inset:-30%;
@@ -442,6 +443,35 @@ blockquote{color:#e5ccda}
 }
 #gate>*{position:relative}
 #gate h1{letter-spacing:.025em}
+.gate-puzzle{
+  width:min(100%,760px);padding:20px;margin:12px 0;
+  border:1px solid #e7b87466;border-radius:18px;background:#160f20d9;
+  color:#fff1f5;box-shadow:0 12px 38px #05020b77;
+}
+.gate-puzzle p{margin:0 0 12px;line-height:1.5}
+.puzzle-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.puzzle-layout[hidden],#en[hidden]{display:none}
+.puzzle-label{display:block;color:#ffe2ae;font-size:.8em;margin-bottom:8px}
+.puzzle-board,.puzzle-tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));aspect-ratio:1}
+.puzzle-board{border:2px solid #e7b87488;background:#100b18;border-radius:6px}
+.puzzle-slot,.puzzle-piece{
+  position:relative;min-width:0;padding:0;border:1px dashed #e7b87466;
+  background:#e7b8740b;cursor:pointer;
+}
+.puzzle-slot:disabled{opacity:1;cursor:default}
+.puzzle-slot svg,.puzzle-piece svg{position:absolute;width:140%;height:140%;left:-20%;top:-20%;pointer-events:none}
+.puzzle-slot.filled{z-index:1}
+.puzzle-tray{gap:12px;padding:8px}
+.puzzle-piece{touch-action:none;border-radius:6px;cursor:grab}
+.puzzle-piece[aria-pressed="true"]{outline:3px solid #ffe2ae;outline-offset:2px;z-index:3}
+.puzzle-piece:focus-visible,.puzzle-slot:focus-visible{outline:3px solid #ffabc2;outline-offset:2px;z-index:4}
+.puzzle-piece:disabled{visibility:hidden}
+.puzzle-ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 5px 8px #0008)}
+.gate-puzzle .puzzle-feedback{min-height:1.5em;margin:8px 0 0;color:#ffb8ca;font-size:.85em}
+@media(max-width:600px){
+  .puzzle-layout{grid-template-columns:1fr}
+  .puzzle-board,.puzzle-tray{width:min(100%,270px);margin:auto}
+}
 .enter-btn{
   background:linear-gradient(110deg,#e77b9b,#ffe2ae 48%,#e7b874);
   border-radius:999px;color:#211629;
@@ -509,7 +539,7 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
 }
 </style>
 </head>
-<body>
+<body class="book-locked">
 <canvas id="bg"></canvas>
 <div id="sp"></div>
 <canvas id="cf" style="position:fixed;inset:0;z-index:45;pointer-events:none;width:100%;height:100%"></canvas>
@@ -524,11 +554,17 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <span style="--d:0.9s;height:90%"></span><span style="--d:0.7s;height:40%"></span><span style="--d:0.65s;height:80%"></span>
     <span style="--d:0.75s;height:60%"></span>
   </div>
-  <p style="color:#c8a870;font-style:italic;max-width:420px;line-height:1.65;margin:0 0 32px">
-    Open your story and let the music accompany you.
-  </p>
-  <button class="enter-btn" id="en">📖 &nbsp;Open the Book</button>
-  <p style="color:#6b4c2a;font-size:.8em;margin-top:24px;letter-spacing:.08em">The Day You Arrived ♪</p>
+  <div class="gate-puzzle" id="puzzle">
+    <p>Put the pieces together to reveal a little surprise, my love.</p>
+    <p>Drag a piece into place, or tap a piece and then tap its place on the board.</p>
+    <div class="puzzle-layout" id="puzzle-layout" hidden>
+      <div><span class="puzzle-label">Your picture</span><div class="puzzle-board" id="puzzle-board" aria-label="Puzzle board"></div></div>
+      <div><span class="puzzle-label">The pieces</span><div class="puzzle-tray" id="puzzle-tray" aria-label="Puzzle pieces"></div></div>
+    </div>
+    <p class="puzzle-feedback" id="puzzle-feedback" role="status" aria-live="polite"></p>
+    <button class="enter-btn" id="en" type="button" hidden>📖 &nbsp;Open the Book</button>
+  </div>
+  <p style="color:#c8a870;font-size:.8em;margin:8px 0;letter-spacing:.08em">The Day You Arrived ♪</p>
 </div>
 
 <div id="music-status" role="status" hidden>
@@ -536,7 +572,7 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
 </div>
 
 <!-- ===== HERO ===== -->
-<header class="hero" id="hero">
+<header class="hero" id="hero" tabindex="-1" inert>
   <div class="hero-content">
     <div class="chapter-label fd" style="font-size:.65em;letter-spacing:.5em">Rewinding to…</div>
     <div id="yr">2026</div>
@@ -549,7 +585,7 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
   </div>
 </header>
 
-<main>
+<main inert>
 
 <!-- ===== CHAPTER 1: YOU IN NUMBERS ===== -->
 <section class="book-page rv" id="you">
@@ -902,7 +938,7 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
 </section>
 
 </main>
-<footer id="ft"></footer>
+<footer id="ft" inert></footer>
 
 <script>
 /* ===== PERSONALIZE HERE ===== */
@@ -955,7 +991,111 @@ $('#age-words').textContent=age;
 $('#candle-title').textContent=upcomingAge+' Candle'+(upcomingAge===1?'':'s');
 
 /* ===== GATE ===== */
+const puzzleBoard=$('#puzzle-board'),puzzleTray=$('#puzzle-tray'),puzzleFeedback=$('#puzzle-feedback');
+const puzzleSize=4,puzzleTotal=puzzleSize*puzzleSize;
+let selectedPiece=null,placedPieces=0,puzzleSvgId=0;
+function puzzlePieceArt(index){
+  const row=Math.floor(index/puzzleSize),col=index%puzzleSize,id='puzzle-clip-'+puzzleSvgId++;
+  const top=row? 'L60 20 C60 20 57 34 70 34 C83 34 80 20 80 20 L120 20':'L120 20';
+  const right=col<puzzleSize-1? 'L120 60 C120 60 134 57 134 70 C134 83 120 80 120 80 L120 120':'L120 120';
+  const bottom=row<puzzleSize-1? 'L80 120 C80 120 83 134 70 134 C57 134 60 120 60 120 L20 120':'L20 120';
+  const left=col? 'L20 80 C20 80 34 83 34 70 C34 57 20 60 20 60 L20 20':'L20 20';
+  const shape='M20 20 '+top+' '+right+' '+bottom+' '+left+' Z';
+  return `<svg viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="${id}"><path d="${shape}"/></clipPath></defs><image href="puzzle-photo.jpg" x="${20-col*100}" y="${20-row*100}" width="${puzzleSize*100}" height="${puzzleSize*100}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><path d="${shape}" fill="none" stroke="#ffe2ae" stroke-width="2"/></svg>`;
+}
+function selectPuzzlePiece(piece){
+  if(selectedPiece)selectedPiece.setAttribute('aria-pressed','false');
+  selectedPiece=piece;
+  piece.setAttribute('aria-pressed','true');
+  puzzleFeedback.textContent='Piece selected. Choose where it belongs.';
+}
+function placePuzzlePiece(slot){
+  if(!selectedPiece){puzzleFeedback.textContent='Choose a piece first.';return}
+  if(slot.disabled){puzzleFeedback.textContent='That place already has a piece.';return}
+  if(slot.dataset.index!==selectedPiece.dataset.index){
+    puzzleFeedback.textContent='Not quite. Try another place for this piece.';
+    return;
+  }
+  slot.innerHTML=puzzlePieceArt(Number(slot.dataset.index));
+  slot.classList.add('filled');
+  slot.disabled=true;
+  slot.setAttribute('aria-label',slot.getAttribute('aria-label')+', filled');
+  selectedPiece.disabled=true;
+  selectedPiece.setAttribute('aria-pressed','false');
+  selectedPiece=null;
+  placedPieces++;
+  if(placedPieces===puzzleTotal){
+    puzzleFeedback.textContent='You did it! Your story is ready.';
+    $('#en').hidden=false;
+    $('#en').focus({preventScroll:true});
+  }else{
+    puzzleFeedback.textContent=placedPieces+' of '+puzzleTotal+' pieces in place.';
+  }
+}
+function preparePuzzle(){
+  const order=Array.from({length:puzzleTotal},(_,i)=>i);
+  for(let i=order.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [order[i],order[j]]=[order[j],order[i]];
+  }
+  if(order.every((value,index)=>value===index))order.push(order.shift());
+  for(let i=0;i<puzzleTotal;i++){
+    const slot=document.createElement('button');
+    slot.type='button';slot.className='puzzle-slot';slot.dataset.index=i;
+    slot.setAttribute('aria-label','Row '+(Math.floor(i/puzzleSize)+1)+', column '+(i%puzzleSize+1));
+    slot.addEventListener('click',()=>placePuzzlePiece(slot));
+    puzzleBoard.appendChild(slot);
+  }
+  order.forEach((index,position)=>{
+    const piece=document.createElement('button');
+    piece.type='button';piece.className='puzzle-piece';piece.dataset.index=index;
+    piece.setAttribute('aria-label','Puzzle piece '+(position+1));
+    piece.setAttribute('aria-pressed','false');
+    piece.innerHTML=puzzlePieceArt(index);
+    piece.addEventListener('click',event=>{if(event.detail===0)selectPuzzlePiece(piece)});
+    piece.addEventListener('pointerdown',event=>{
+      if(!event.isPrimary||event.button!==0)return;
+      selectPuzzlePiece(piece);
+      piece.setPointerCapture(event.pointerId);
+      const startX=event.clientX,startY=event.clientY;
+      let ghost=null;
+      function move(e){
+        if(!ghost&&Math.hypot(e.clientX-startX,e.clientY-startY)>5){
+          ghost=document.createElement('div');
+          ghost.className='puzzle-ghost';
+          ghost.style.width=piece.getBoundingClientRect().width*1.4+'px';
+          ghost.innerHTML=puzzlePieceArt(index);
+          document.body.appendChild(ghost);
+        }
+        if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'}
+      }
+      function finish(e){
+        piece.removeEventListener('pointermove',move);
+        piece.removeEventListener('pointerup',finish);
+        piece.removeEventListener('pointercancel',finish);
+        if(ghost){
+          ghost.remove();
+          const target=e.type==='pointerup'?document.elementFromPoint(e.clientX,e.clientY):null;
+          const slot=target&&target.closest('.puzzle-slot');
+          if(slot)placePuzzlePiece(slot);
+        }
+      }
+      piece.addEventListener('pointermove',move);
+      piece.addEventListener('pointerup',finish);
+      piece.addEventListener('pointercancel',finish);
+    });
+    puzzleTray.appendChild(piece);
+  });
+  $('#puzzle-layout').hidden=false;
+  puzzleFeedback.textContent='0 of '+puzzleTotal+' pieces in place.';
+}
+const puzzlePhoto=new Image();
+puzzlePhoto.onload=preparePuzzle;
+puzzlePhoto.onerror=()=>{puzzleFeedback.textContent='The puzzle photo could not be loaded. Place puzzle-photo.jpg beside this HTML file.'};
+puzzleFeedback.textContent='Loading your puzzle...';
+puzzlePhoto.src='puzzle-photo.jpg';
 $('#en').onclick=()=>{
+  if(placedPieces!==puzzleTotal)return;
   song.play().catch(error=>{
     if(error.name==='NotAllowedError'){
       musicMessage('Your browser blocked the music. Use the music controls to start it.');
@@ -964,7 +1104,11 @@ $('#en').onclick=()=>{
     }
     console.error('Birthday song playback failed:',error);
   });
+  document.body.classList.remove('book-locked');
+  document.querySelectorAll('header[inert],main[inert],footer[inert]').forEach(element=>element.removeAttribute('inert'));
   $('#gate').classList.add('x');
+  $('#hero').focus({preventScroll:true});
+  $('#gate').setAttribute('aria-hidden','true');
   setTimeout(()=>$('#gate').remove(),1800);
   const t0=performance.now();
   (function f(n){
