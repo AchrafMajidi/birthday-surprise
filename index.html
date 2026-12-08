@@ -214,7 +214,7 @@ h2{font-size:clamp(24px,5vw,46px);color:var(--sepia-dark)}
   font:italic 500 clamp(1.05em,2.5vw,1.4em)/1.75 'IM Fell English',serif;
   white-space:pre-line;min-height:280px;
   color:var(--sepia-dark);max-width:640px;margin:0 auto;
-  text-align:center;position:relative;padding:40px 20px;
+  text-align:center;position:relative;padding:56px 20px;
 }
 .lt::before,.lt::after{
   content:"❧";position:absolute;color:var(--gold);font-size:2em;opacity:.5;
@@ -250,7 +250,7 @@ input[type=range]{width:100%;accent-color:var(--gold);height:40px;margin:12px 0}
 #or circle{cursor:pointer;fill:#fff;filter:drop-shadow(0 0 3px #fff);transition:.3s}
 #or circle.s{fill:var(--gold);filter:drop-shadow(0 0 8px var(--gold))}
 #or line{stroke:#c8960c44;stroke-width:.5}
-#or text{fill:#9e7b4a;font-size:3.2px;pointer-events:none;font-family:'IM Fell English',serif}
+#or text{fill:#d7b77d;font-size:4.2px;pointer-events:none;font-family:'IM Fell English',serif;paint-order:stroke;stroke:#0d0825;stroke-width:.8px;stroke-linejoin:round}
 
 /* ===== ECG ===== */
 canvas.cv{width:100%;border-radius:4px;border:1px solid var(--gold);display:block}
@@ -262,9 +262,9 @@ canvas.cv{width:100%;border-radius:4px;border:1px solid var(--gold);display:bloc
 /* ===== SCROLL PROGRESS ===== */
 
 /* ===== FEATHER/PARTICLE EFFECTS ===== */
-.fe{position:fixed;bottom:-60px;z-index:4;pointer-events:none;opacity:0;animation:fe linear forwards}
+.fe{position:fixed;bottom:-60px;z-index:0;pointer-events:none;opacity:0;animation:fe linear forwards}
 @keyframes fe{10%{opacity:.8}to{transform:translate(40px,-115vh) rotate(360deg);opacity:0}}
-.sp2{position:fixed;z-index:40;pointer-events:none;font-size:14px;animation:sq .9s forwards;transform:translate(-50%,-50%)}
+.sp2{position:fixed;z-index:0;pointer-events:none;font-size:14px;animation:sq .9s forwards;transform:translate(-50%,-50%)}
 @keyframes sq{to{opacity:0;transform:translate(-50%,-90%) scale(.3)}}
 .hb{color:#8b1a1a;animation:hb .9s forwards}
 @keyframes hb{to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.6)}}
@@ -372,7 +372,7 @@ body::before{opacity:.13;mix-blend-mode:screen}
 }
 .book-page.marrakech-page::before{
   background:
-    linear-gradient(180deg,#100b18ba,#100b18e8 55%,#100b18f0),
+    linear-gradient(180deg,#100b1880,#100b18a0 55%,#100b18b8),
     url("marrakech-background.jpg") center top / cover no-repeat;
 }
 .book-page.year-page::before{
@@ -388,14 +388,21 @@ body::before{opacity:.13;mix-blend-mode:screen}
   display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;
   margin-bottom:18px;border:1px solid #e7b87455;border-radius:10px;
 }
-.marrakech-page .card{background:#160f20e8}
+.historical-photo-card{margin:24px 0}
+.historical-photo{max-width:740px;margin:14px auto 0}
+.historical-photo img{
+  display:block;width:100%;height:auto;border:1px solid #e7b87455;
+  border-radius:14px;box-shadow:0 16px 38px #05020b55;
+}
+.historical-photo figcaption{margin-top:10px;text-align:center;color:#d7c2d0;font-size:.82em}
+.marrakech-page .card{background:#160f20c9}
 .mountain-day{
   position:relative;overflow:hidden;margin-top:28px;padding:38px;
   border:1px solid #e7b87488;border-radius:20px;
   background:
-    linear-gradient(110deg,#100b18ec,#100b18ba),
+    linear-gradient(110deg,#100b18a6,#100b1878),
     url("mountain-background.jpg") center / cover no-repeat;
-  box-shadow:0 18px 45px #05020b77;
+  box-shadow:0 12px 30px #05020b55;
 }
 .mountain-day p{max-width:680px}
 .book-page h1,.book-page h2,.book-page.dark h1,.book-page.dark h2{color:#fff1f5}
@@ -433,45 +440,17 @@ body::before{opacity:.13;mix-blend-mode:screen}
 blockquote{color:#e5ccda}
 #gate{
   background:
-    radial-gradient(ellipse at 50% 48%,#3b2448 0%,#18101f 42%,#0d0812 100%);
+    radial-gradient(ellipse at 50% 24%,#dfc8d5 0%,#c8a9ba 58%,#b28fa2 100%);
   justify-content:safe center;overflow-y:auto;
 }
 #gate::before{
   content:"";position:absolute;inset:-30%;
-  background:repeating-conic-gradient(from 0deg at 50% 50%,#ffe2ae0a 0 1deg,transparent 1deg 12deg);
+  background:repeating-conic-gradient(from 0deg at 50% 50%,#3e29370a 0 1deg,transparent 1deg 12deg);
   animation:spin 100s linear infinite;pointer-events:none;
 }
 #gate>*{position:relative}
-#gate h1{letter-spacing:.025em}
-.gate-puzzle{
-  width:min(100%,760px);padding:20px;margin:12px 0;
-  border:1px solid #e7b87466;border-radius:18px;background:#160f20d9;
-  color:#fff1f5;box-shadow:0 12px 38px #05020b77;
-}
-.gate-puzzle p{margin:0 0 12px;line-height:1.5}
-.puzzle-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
-.puzzle-layout[hidden],#en[hidden]{display:none}
-.puzzle-label{display:block;color:#ffe2ae;font-size:.8em;margin-bottom:8px}
-.puzzle-board,.puzzle-tray{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));aspect-ratio:1}
-.puzzle-board{border:2px solid #e7b87488;background:#100b18;border-radius:6px}
-.puzzle-slot,.puzzle-piece{
-  position:relative;min-width:0;padding:0;border:1px dashed #e7b87466;
-  background:#e7b8740b;cursor:pointer;
-}
-.puzzle-slot:disabled{opacity:1;cursor:default}
-.puzzle-slot svg,.puzzle-piece svg{position:absolute;width:140%;height:140%;left:-20%;top:-20%;pointer-events:none}
-.puzzle-slot.filled{z-index:1}
-.puzzle-tray{gap:12px;padding:8px}
-.puzzle-piece{touch-action:none;border-radius:6px;cursor:grab}
-.puzzle-piece[aria-pressed="true"]{outline:3px solid #ffe2ae;outline-offset:2px;z-index:3}
-.puzzle-piece:focus-visible,.puzzle-slot:focus-visible{outline:3px solid #ffabc2;outline-offset:2px;z-index:4}
-.puzzle-piece:disabled{visibility:hidden}
-.puzzle-ghost{position:fixed;z-index:100;pointer-events:none;transform:translate(-50%,-50%);filter:drop-shadow(0 5px 8px #0008)}
-.gate-puzzle .puzzle-feedback{min-height:1.5em;margin:8px 0 0;color:#ffb8ca;font-size:.85em}
-@media(max-width:600px){
-  .puzzle-layout{grid-template-columns:1fr}
-  .puzzle-board,.puzzle-tray{width:min(100%,270px);margin:auto}
-}
+#gate h1{letter-spacing:.025em;color:#3e2937;text-shadow:0 2px 8px #fff8}
+#gate .gate-wave span{background:#7b5b6c}
 .enter-btn{
   background:linear-gradient(110deg,#e77b9b,#ffe2ae 48%,#e7b874);
   border-radius:999px;color:#211629;
@@ -515,6 +494,17 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
   border-radius:50%;background:#e77b9b;box-shadow:0 0 18px #e77b9b99,0 3px 10px #0008;
 }
 .slider-years{display:flex;justify-content:space-between;color:var(--gold-light);font-size:.85em}
+.slider-controls{display:flex;justify-content:center;gap:14px;margin:14px auto 0}
+.slider-step{
+  display:grid;place-items:center;width:46px;height:40px;padding:0;
+  border:1px solid #e7b87477;border-radius:999px;
+  background:#261a30;color:var(--gold-light);
+  font:600 1.4em/1 'Inter',sans-serif;cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s,opacity .2s;
+}
+.slider-step:hover:not(:disabled){background:#e77b9b33;border-color:var(--gold-light);transform:translateY(-2px)}
+.slider-step:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.slider-step:disabled{opacity:.4;cursor:not-allowed}
 #ty{color:var(--gold-light)!important}
 .c{background:linear-gradient(90deg,#a84166,#ffabc2,#a84166);border-radius:8px}
 .c::before{background:radial-gradient(#fff 8%,#ffe2ae 48%,#ff7b5c);box-shadow:0 0 25px #ffe2ae,0 0 55px #ff7b5c55}
@@ -546,25 +536,16 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
 
 <!-- ===== GATE ===== -->
 <div id="gate">
-  <div style="color:var(--gold);font-size:2.4em;letter-spacing:.5em;text-shadow:0 0 30px var(--gold);margin-bottom:8px">✦ ✦ ✦</div>
-  <div style="font:.7em 'Cinzel Decorative',serif;letter-spacing:.4em;color:#c8a870;text-transform:uppercase;margin-bottom:16px">A Time Capsule</div>
-  <h1 id="gh" style="color:var(--gold-light);text-shadow:0 0 60px #c8960c99,0 2px 8px #000;font-size:clamp(24px,6vw,52px)"></h1>
+  <div style="color:#6f4f60;font-size:2.4em;letter-spacing:.5em;text-shadow:0 0 30px #6f4f60;margin-bottom:8px">✦ ✦ ✦</div>
+  <div style="font:.7em 'Cinzel Decorative',serif;letter-spacing:.4em;color:#6f4f60;text-transform:uppercase;margin-bottom:16px">A Time Capsule</div>
+  <h1 id="gh" style="color:#3e2937;text-shadow:0 2px 8px #fff8;font-size:clamp(24px,6vw,52px)"></h1>
   <div class="gate-wave">
     <span style="--d:0.6s;height:30%"></span><span style="--d:0.8s;height:70%"></span><span style="--d:0.5s;height:50%"></span>
     <span style="--d:0.9s;height:90%"></span><span style="--d:0.7s;height:40%"></span><span style="--d:0.65s;height:80%"></span>
     <span style="--d:0.75s;height:60%"></span>
   </div>
-  <div class="gate-puzzle" id="puzzle">
-    <p>Put the pieces together to reveal a little surprise, my love.</p>
-    <p>Drag a piece into place, or tap a piece and then tap its place on the board.</p>
-    <div class="puzzle-layout" id="puzzle-layout" hidden>
-      <div><span class="puzzle-label">Your picture</span><div class="puzzle-board" id="puzzle-board" aria-label="Puzzle board"></div></div>
-      <div><span class="puzzle-label">The pieces</span><div class="puzzle-tray" id="puzzle-tray" aria-label="Puzzle pieces"></div></div>
-    </div>
-    <p class="puzzle-feedback" id="puzzle-feedback" role="status" aria-live="polite"></p>
-    <button class="enter-btn" id="en" type="button" hidden>📖 &nbsp;Open the Book</button>
-  </div>
-  <p style="color:#c8a870;font-size:.8em;margin:8px 0;letter-spacing:.08em">The Day You Arrived ♪</p>
+  <button class="enter-btn" id="en" type="button">📖 &nbsp;Open the Book</button>
+  <p style="color:#6f4f60;font-size:.8em;margin:8px 0;letter-spacing:.08em">The Day You Arrived ♪</p>
 </div>
 
 <div id="music-status" role="status" hidden>
@@ -599,20 +580,20 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <div class="divider">— ✦ —</div>
     <div class="g" style="margin-top:0">
       <div class="card">
-        <span class="num" id="age-words" style="font-size:1.6em">23</span>
+        <span class="num" id="age-words" style="font-size:1.6em">—</span>
         <div class="sm">Years of wisdom, wonder, and warmth — that's you.</div>
       </div>
       <div class="card">
-        <span class="num">4</span>
-        <div class="sm">Seasons returning each year since you arrived.</div>
+        <span class="num" id="winter-count">—</span>
+        <div class="sm">Northern Hemisphere winters that have passed since you arrived.</div>
       </div>
       <div class="card">
-        <span class="num">8,400+</span>
-        <div class="sm">Sunrises that have welcomed you since your first morning on Earth.</div>
+        <span class="num" id="sunrise-count">—</span>
+        <div class="sm">Approximate sunrises since your first morning on Earth.</div>
       </div>
       <div class="card">
-        <span class="num">276+</span>
-        <div class="sm">Full moons that have risen over Morocco since you first saw the sky.</div>
+        <span class="num" id="lunar-cycles">—</span>
+        <div class="sm">Approximate lunar cycles since you arrived.</div>
       </div>
     </div>
   </div>
@@ -660,6 +641,13 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <p class="subtitle">In Marrakech, under the winter sky, your story began.</p>
     <div class="section-ornament">❦</div>
     <ul class="tl" id="ma"></ul>
+    <div class="card historical-photo-card">
+      <span class="chapter-label">A glimpse of the city</span>
+      <figure class="historical-photo">
+        <img src="marrakech-december-3-2003.jpg" alt="View of Marrakech photographed on December 3, 2003." loading="lazy">
+        <figcaption>Marrakech, December 3, 2003 — eight days before you arrived.</figcaption>
+      </figure>
+    </div>
     <div class="divider">— ✦ —</div>
     <div class="card hl">
       <span class="yb">December 11, 2003</span><br>
@@ -690,13 +678,13 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
       </div>
       <div class="card" style="display:flex;gap:16px;align-items:center">
         <canvas id="mc" width="120" height="120" style="flex:none"></canvas>
-        <div><b>The Moon</b><br><span class="sm">Waning gibbous, about 87% lit — three days past full. It rose in the east as evening fell on your first night, keeping watch.</span></div>
+        <div><b>The Moon</b><br><span class="sm">Waning gibbous, roughly 89–95% illuminated over December 11, depending on the hour. The full moon had occurred on December 8; it rose later in the evening, keeping watch.</span></div>
       </div>
       <div class="card">
         <b>🏔️ The High Atlas</b><br>
         <span class="sm">South of Marrakech, the Atlas Mountains rise beyond the city. On a clear day, their winter silhouettes frame the horizon.</span><br><br>
         <b>✨ Your Sky</b><br>
-        <span class="sm">Sagittarius, the Archer. Year of the Goat. A seeker of truth, with a philosopher's heart.</span>
+        <span class="sm">Your Western zodiac sign is Sagittarius, the Archer; in the Chinese zodiac, the Year of the Goat. Astronomically, the Sun was in Ophiuchus that day.</span>
       </div>
       <div class="card">
         <b>🌴 Marrakech in December</b><br>
@@ -843,16 +831,16 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <span class="ribbon">Chapter X</span>
     <span class="chapter-label">The Sky That Night</span>
     <h2>The Stars Above You When You Arrived</h2>
-    <p class="subtitle">Orion rose over the winter evening sky. Tap each star — the light you saw left home long before you were born.</p>
+    <p class="subtitle">Orion rose over the winter evening sky. This is a simplified illustration, not a scale sky map. Tap a star to explore its distance and the long journey of its light.</p>
     <div class="card">
-      <svg id="or" viewBox="0 0 100 100" style="width:100%;max-height:360px;background:radial-gradient(ellipse at 50% 50%,#0d0825,#010108);border-radius:4px"></svg>
+      <svg id="or" viewBox="0 0 100 100" style="width:100%;max-height:440px;background:radial-gradient(ellipse at 50% 50%,#0d0825,#010108);border-radius:4px"></svg>
       <div id="oi" style="min-height:80px;text-align:center;margin-top:12px"><span class="sm">Tap a star ✦</span></div>
     </div>
     <div class="g" style="margin-top:16px">
       <div class="card">🪐 <b>Saturn</b><br><span class="sm">In Gemini, rising in the evening — three weeks before its opposition on 31 December. Saturn: the planet of discipline, time, and structure.</span></div>
-      <div class="card">🔴 <b>Mars</b><br><span class="sm">Still glowing after its closest approach in 60,000 years that August. Its light reaching you carried a 60,000-year-old story.</span></div>
+      <div class="card">🔴 <b>Mars</b><br><span class="sm">Still glowing after its exceptionally close approach that August — the nearest in nearly 60,000 years. Its light takes minutes to reach Earth, not millennia.</span></div>
       <div class="card">🟡 <b>Jupiter</b><br><span class="sm">In Leo, rising around midnight — the planet of expansion, luck, and grand adventures.</span></div>
-      <div class="card">♐ <b>Sagittarius</b><br><span class="sm">Your constellation — the Archer — points toward the galactic centre, 26,000 light-years away. You are aimed at the heart of everything.</span></div>
+      <div class="card">♐ <b>Sagittarius</b><br><span class="sm">Your Western zodiac sign is Sagittarius, the Archer. By astronomical constellation boundaries, the Sun was in Ophiuchus, so Sagittarius was too close to the Sun to see at night. Its direction leads toward the Milky Way's centre, about 26,000 light-years away.</span></div>
     </div>
   </div>
 </section>
@@ -887,6 +875,10 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     </div>
     <input type="range" id="rg" min="2003" max="2026" value="2003" aria-label="Choose a year in your life">
     <div class="slider-years" aria-hidden="true"><span>2003</span><span id="slider-end-year"></span></div>
+    <div class="slider-controls" role="group" aria-label="Move through years">
+      <button class="slider-step" id="year-back" type="button" aria-label="Previous year" title="Previous year">←</button>
+      <button class="slider-step" id="year-forward" type="button" aria-label="Next year" title="Next year">→</button>
+    </div>
   </div>
 </section>
 
@@ -947,7 +939,10 @@ const C={
   me:"Achraf",
   birth:"2003-12-11",
   city:"Marrakech",
-  exact:null,
+  exact:{
+    hi:"17.2°C / 8.0°C",
+    desc:"Mean temperature: 11.6°C. Reported precipitation: 4.1 mm (0.16 in)."
+  },
   wish:"Happy birthday, my love. May this year hold every dream you've dared to dream. You are my favourite story.",
   letter:"My dearest Lamia,\n\nOn the day you were born,\nMarrakech was waking beneath the Atlas,\nand a beautiful new story began.\n\nSomewhere in the Red City,\nthe best thing that would ever happen to me\nhad just arrived.\n\nHappy birthday, my love.\nI am so very glad you exist.\n\nWith all my love,\nAchraf",
   adored:[
@@ -958,7 +953,7 @@ const C={
   ],
   memories:[
     ["Every chapter","The moments we share are my favourite kind of story."],
-    ["Wherever we are","The place matters less than having you beside me."],
+    ["Wherever we are","Just having you in my life makes every day brighter."],
     ["All the pages ahead","I look forward to making more memories with you."]
   ]
 };
@@ -984,118 +979,18 @@ const age=now.getFullYear()-b.getFullYear()-(today<birthdayThisYear?1:0);
 const days=Math.round((today-b)/864e5);
 const daysUntilBirthday=Math.round((nextBirthday-today)/864e5);
 const birthYear=b.getFullYear();
+const winterSeasons=now.getFullYear()-birthYear-(now.getMonth()<2?1:0);
 $('#gh').textContent='For '+C.her;
 $('#yr').textContent=now.getFullYear();
 $('#hero-date').innerHTML=new Intl.DateTimeFormat(undefined,{weekday:'long'}).format(b)+',<br>'+new Intl.DateTimeFormat(undefined,{day:'numeric',month:'long'}).format(b);
 $('#age-words').textContent=age;
+$('#sunrise-count').textContent='~'+days.toLocaleString();
+$('#lunar-cycles').textContent='~'+Math.floor(days/29.53).toLocaleString();
+$('#winter-count').textContent=winterSeasons.toLocaleString();
 $('#candle-title').textContent=upcomingAge+' Candle'+(upcomingAge===1?'':'s');
 
 /* ===== GATE ===== */
-const puzzleBoard=$('#puzzle-board'),puzzleTray=$('#puzzle-tray'),puzzleFeedback=$('#puzzle-feedback');
-const puzzleSize=4,puzzleTotal=puzzleSize*puzzleSize;
-let selectedPiece=null,placedPieces=0,puzzleSvgId=0;
-function puzzlePieceArt(index){
-  const row=Math.floor(index/puzzleSize),col=index%puzzleSize,id='puzzle-clip-'+puzzleSvgId++;
-  const top=row? 'L60 20 C60 20 57 34 70 34 C83 34 80 20 80 20 L120 20':'L120 20';
-  const right=col<puzzleSize-1? 'L120 60 C120 60 134 57 134 70 C134 83 120 80 120 80 L120 120':'L120 120';
-  const bottom=row<puzzleSize-1? 'L80 120 C80 120 83 134 70 134 C57 134 60 120 60 120 L20 120':'L20 120';
-  const left=col? 'L20 80 C20 80 34 83 34 70 C34 57 20 60 20 60 L20 20':'L20 20';
-  const shape='M20 20 '+top+' '+right+' '+bottom+' '+left+' Z';
-  return `<svg viewBox="0 0 140 140" aria-hidden="true"><defs><clipPath id="${id}"><path d="${shape}"/></clipPath></defs><image href="puzzle-photo.jpg" x="${20-col*100}" y="${20-row*100}" width="${puzzleSize*100}" height="${puzzleSize*100}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${id})"/><path d="${shape}" fill="none" stroke="#ffe2ae" stroke-width="2"/></svg>`;
-}
-function selectPuzzlePiece(piece){
-  if(selectedPiece)selectedPiece.setAttribute('aria-pressed','false');
-  selectedPiece=piece;
-  piece.setAttribute('aria-pressed','true');
-  puzzleFeedback.textContent='Piece selected. Choose where it belongs.';
-}
-function placePuzzlePiece(slot){
-  if(!selectedPiece){puzzleFeedback.textContent='Choose a piece first.';return}
-  if(slot.disabled){puzzleFeedback.textContent='That place already has a piece.';return}
-  if(slot.dataset.index!==selectedPiece.dataset.index){
-    puzzleFeedback.textContent='Not quite. Try another place for this piece.';
-    return;
-  }
-  slot.innerHTML=puzzlePieceArt(Number(slot.dataset.index));
-  slot.classList.add('filled');
-  slot.disabled=true;
-  slot.setAttribute('aria-label',slot.getAttribute('aria-label')+', filled');
-  selectedPiece.disabled=true;
-  selectedPiece.setAttribute('aria-pressed','false');
-  selectedPiece=null;
-  placedPieces++;
-  if(placedPieces===puzzleTotal){
-    puzzleFeedback.textContent='You did it! Your story is ready.';
-    $('#en').hidden=false;
-    $('#en').focus({preventScroll:true});
-  }else{
-    puzzleFeedback.textContent=placedPieces+' of '+puzzleTotal+' pieces in place.';
-  }
-}
-function preparePuzzle(){
-  const order=Array.from({length:puzzleTotal},(_,i)=>i);
-  for(let i=order.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [order[i],order[j]]=[order[j],order[i]];
-  }
-  if(order.every((value,index)=>value===index))order.push(order.shift());
-  for(let i=0;i<puzzleTotal;i++){
-    const slot=document.createElement('button');
-    slot.type='button';slot.className='puzzle-slot';slot.dataset.index=i;
-    slot.setAttribute('aria-label','Row '+(Math.floor(i/puzzleSize)+1)+', column '+(i%puzzleSize+1));
-    slot.addEventListener('click',()=>placePuzzlePiece(slot));
-    puzzleBoard.appendChild(slot);
-  }
-  order.forEach((index,position)=>{
-    const piece=document.createElement('button');
-    piece.type='button';piece.className='puzzle-piece';piece.dataset.index=index;
-    piece.setAttribute('aria-label','Puzzle piece '+(position+1));
-    piece.setAttribute('aria-pressed','false');
-    piece.innerHTML=puzzlePieceArt(index);
-    piece.addEventListener('click',event=>{if(event.detail===0)selectPuzzlePiece(piece)});
-    piece.addEventListener('pointerdown',event=>{
-      if(!event.isPrimary||event.button!==0)return;
-      selectPuzzlePiece(piece);
-      piece.setPointerCapture(event.pointerId);
-      const startX=event.clientX,startY=event.clientY;
-      let ghost=null;
-      function move(e){
-        if(!ghost&&Math.hypot(e.clientX-startX,e.clientY-startY)>5){
-          ghost=document.createElement('div');
-          ghost.className='puzzle-ghost';
-          ghost.style.width=piece.getBoundingClientRect().width*1.4+'px';
-          ghost.innerHTML=puzzlePieceArt(index);
-          document.body.appendChild(ghost);
-        }
-        if(ghost){ghost.style.left=e.clientX+'px';ghost.style.top=e.clientY+'px'}
-      }
-      function finish(e){
-        piece.removeEventListener('pointermove',move);
-        piece.removeEventListener('pointerup',finish);
-        piece.removeEventListener('pointercancel',finish);
-        if(ghost){
-          ghost.remove();
-          const target=e.type==='pointerup'?document.elementFromPoint(e.clientX,e.clientY):null;
-          const slot=target&&target.closest('.puzzle-slot');
-          if(slot)placePuzzlePiece(slot);
-        }
-      }
-      piece.addEventListener('pointermove',move);
-      piece.addEventListener('pointerup',finish);
-      piece.addEventListener('pointercancel',finish);
-    });
-    puzzleTray.appendChild(piece);
-  });
-  $('#puzzle-layout').hidden=false;
-  puzzleFeedback.textContent='0 of '+puzzleTotal+' pieces in place.';
-}
-const puzzlePhoto=new Image();
-puzzlePhoto.onload=preparePuzzle;
-puzzlePhoto.onerror=()=>{puzzleFeedback.textContent='The puzzle photo could not be loaded. Place puzzle-photo.jpg beside this HTML file.'};
-puzzleFeedback.textContent='Loading your puzzle...';
-puzzlePhoto.src='puzzle-photo.jpg';
 $('#en').onclick=()=>{
-  if(placedPieces!==puzzleTotal)return;
   song.play().catch(error=>{
     if(error.name==='NotAllowedError'){
       musicMessage('Your browser blocked the music. Use the music controls to start it.');
@@ -1128,10 +1023,12 @@ $('#sub').textContent=daysUntilBirthday===0
 const NM=[
   [days,'days of you on this Earth',''],
   [days*24,'hours of you, ticking forward',''],
-  [Math.round(days*100800),'heartbeats (approximately)',''],
-  [Math.floor(days/29.53),'full moons since you arrived',''],
+  [Math.round(days*100800),'heartbeats (approx., at 70/min)',''],
+  [Math.floor(days/29.53),'approximate lunar cycles since you arrived',''],
   [Math.round((now-b)/31557600000*940e6/1e6)/1000,'billion km travelled around the Sun',''],
-  [0,'seconds of your life, counting live','live']
+  [0,'seconds of your life, counting live','live'],
+  [days*24*60*16,'breaths (approx., at 16/min)',''],
+  [days*8,'hours asleep (approx., at 8 hours/day)','']
 ];
 $('#nm').innerHTML=NM.map((n,i)=>`<div class="card"><div class="num" data-i="${i}">0</div><div class="sm">${n[1]}</div></div>`).join('');
 
@@ -1240,7 +1137,18 @@ function tm(y){
 }
 $('#rg').max=now.getFullYear();
 $('#slider-end-year').textContent=now.getFullYear();
-$('#rg').oninput=e=>tm(+e.target.value);tm(2003);
+const yearSlider=$('#rg'),yearBack=$('#year-back'),yearForward=$('#year-forward');
+function setTimeMachineYear(year){
+  yearSlider.value=Math.max(+yearSlider.min,Math.min(+yearSlider.max,year));
+  const selectedYear=+yearSlider.value;
+  tm(selectedYear);
+  yearBack.disabled=selectedYear<=+yearSlider.min;
+  yearForward.disabled=selectedYear>=+yearSlider.max;
+}
+yearSlider.oninput=e=>setTimeMachineYear(+e.target.value);
+yearBack.onclick=()=>setTimeMachineYear(+yearSlider.value-1);
+yearForward.onclick=()=>setTimeMachineYear(+yearSlider.value+1);
+setTimeMachineYear(+yearSlider.value);
 
 /* ===== STARS BORN ===== */
 const portraits={
@@ -1282,6 +1190,7 @@ const OR=[
   ['Saiph',35,85,650,"The hunter's knee — a blue supergiant whose light you see tonight left home in 1353."],
   ['Rigel',72,82,860,'A blue-white supergiant, brighter than 100,000 Suns. The brightest star in Orion.'],
 ];
+const O_LABELS=[[34,12],[74,16],[64,42],[27,44],[43,61],[39,83],[75,79]];
 const OL=[[0,1],[0,4],[1,2],[2,3],[3,4],[4,5],[2,6]];
 
 /* Add star background dots to SVG */
@@ -1293,7 +1202,7 @@ for(let i=0;i<80;i++){
   c.setAttribute('r',Math.random()*0.4+0.1);c.setAttribute('fill','#ffffff');c.setAttribute('opacity',Math.random()*0.6+0.1);
   orSvg.appendChild(c);
 }
-$('#or').innerHTML+=(orSvg.innerHTML||'')+OL.map(l=>`<line x1="${OR[l[0]][1]}" y1="${OR[l[0]][2]}" x2="${OR[l[1]][1]}" y2="${OR[l[1]][2]}"/>`).join('')+OR.map((s,i)=>`<circle data-i="${i}" cx="${s[1]}" cy="${s[2]}" r="${i===0||i===6?2.8:2}"/><text x="${s[1]+3}" y="${s[2]-2}">${s[0]}</text>`).join('');
+$('#or').innerHTML+=(orSvg.innerHTML||'')+OL.map(l=>`<line x1="${OR[l[0]][1]}" y1="${OR[l[0]][2]}" x2="${OR[l[1]][1]}" y2="${OR[l[1]][2]}"/>`).join('')+OR.map((s,i)=>`<circle data-i="${i}" cx="${s[1]}" cy="${s[2]}" r="${i===0||i===6?3.6:3}"/><text x="${O_LABELS[i][0]}" y="${O_LABELS[i][1]}">${s[0]}</text>`).join('');
 document.querySelectorAll('#or circle[data-i]').forEach(c=>c.onclick=()=>{
   document.querySelectorAll('#or circle[data-i]').forEach(x=>x.classList.remove('s'));
   c.classList.add('s');const s=OR[c.dataset.i];
@@ -1435,7 +1344,7 @@ addEventListener('resize',rs);rs();
       const r=48,mx=60,my=60;
       mctx.shadowColor='#fff3c4';mctx.shadowBlur=22;
       mctx.fillStyle='#1c1838';mctx.beginPath();mctx.arc(mx,my,r,0,7);mctx.fill();
-      mctx.fillStyle='#fff3c4';mctx.beginPath();mctx.arc(mx,my,r,Math.PI/2,Math.PI*1.5);mctx.ellipse(mx,my,r*0.72,r,0,-Math.PI/2,Math.PI/2);mctx.fill();
+      mctx.fillStyle='#fff3c4';mctx.beginPath();mctx.arc(mx,my,r,Math.PI/2,Math.PI*1.5);mctx.ellipse(mx,my,r*0.84,r,0,-Math.PI/2,Math.PI/2);mctx.fill();
       mctx.shadowBlur=0;mctx.fillStyle='#e8d9a099';
       [[42,46,7],[50,72,9],[36,78,4]].forEach(p=>{mctx.beginPath();mctx.arc(p[0],p[1],p[2],0,7);mctx.fill()});
     }
