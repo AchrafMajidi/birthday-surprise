@@ -499,18 +499,36 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
 .slider-years{display:flex;justify-content:space-between;color:var(--gold-light);font-size:.85em}
 .slider-controls{display:flex;justify-content:center;gap:14px;margin:14px auto 0}
 .slider-step{
-  display:grid;place-items:center;width:46px;height:40px;padding:0;
+  display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+  width:46px;height:40px;padding:0;appearance:none;
   border:1px solid #e7b87477;border-radius:999px;
   background:#261a30;color:var(--gold-light);
   font:600 1.4em/1 'Inter',sans-serif;cursor:pointer;
   transition:background .2s,border-color .2s,transform .2s,opacity .2s;
+}
+.slider-step svg{
+  display:block;width:26px;height:26px;flex-shrink:0;
+  fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;
 }
 .slider-step:hover:not(:disabled){background:#e77b9b33;border-color:var(--gold-light);transform:translateY(-2px)}
 .slider-step:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
 .slider-step:disabled{opacity:.4;cursor:not-allowed}
 .blow-controls{display:flex;justify-content:center;margin:16px 0}
 #blow-candles{width:auto;padding:0 20px;font-size:1em}
-#blow-status{text-align:center;min-height:2em}
+.adore-reveal{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  width:100%;max-width:560px;min-height:300px;margin:28px auto 0;
+  font:inherit;text-align:center;cursor:pointer;
+}
+.adore-reveal .chapter-label{margin:0}
+.adore-heart{color:#ffabc2;font-size:2.4em;line-height:1}
+.adore-reveal .sm{max-width:36ch}
+.adore-reveal:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px}
+.adore-dots{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:360px;margin:20px auto}
+.adore-dots span{width:8px;height:8px;border-radius:50%;background:#e7b87433}
+.adore-dots .read{background:#e77b9b}
+.adore-dots .current{background:var(--gold-light);box-shadow:0 0 10px #e7b87477}
+.adore-controls .slider-step{width:auto;min-width:46px;padding:0 18px;font-size:1em}
 #ty{color:var(--gold-light)!important}
 .c{background:linear-gradient(90deg,#a84166,#ffabc2,#a84166);border-radius:8px}
 .c::before{background:radial-gradient(#fff 8%,#ffe2ae 48%,#ff7b5c);box-shadow:0 0 25px #ffe2ae,0 0 55px #ff7b5c55}
@@ -862,7 +880,7 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <canvas id="ec" width="800" height="150"></canvas>
     <div class="card hl" style="margin:16px 0;background:#8b1a1a22;border-color:var(--crimson)">
       <span class="yb" style="background:var(--crimson)">10 December 2003</span><br>
-      <b>The day before you were born</b>, the Nobel Prize in Medicine was presented in Stockholm to Paul Lauterbur and Peter Mansfield for their discoveries concerning magnetic resonance imaging. Their work helped make MRI an essential tool in modern medicine.
+      <b>The day before you were born</b>, the Nobel Prize in Medicine was presented in Stockholm to Paul Lauterbur and Peter Mansfield for their discoveries concerning magnetic resonance imaging. Their work helped make MRI an essential tool in modern medicine. And today, you read MRI scans yourself — a beautiful connection between that moment and the doctor you are becoming.
     </div>
     <ul class="tl" id="md"></ul>
   </div>
@@ -883,8 +901,8 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <input type="range" id="rg" min="2003" max="2026" value="2003" aria-label="Choose a year in your life">
     <div class="slider-years" aria-hidden="true"><span>2003</span><span id="slider-end-year"></span></div>
     <div class="slider-controls" role="group" aria-label="Move through years">
-      <button class="slider-step" id="year-back" type="button" aria-label="Previous year" title="Previous year">←</button>
-      <button class="slider-step" id="year-forward" type="button" aria-label="Next year" title="Next year">→</button>
+      <button class="slider-step" id="year-back" type="button" aria-label="Previous year" title="Previous year"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12H3M10 5L3 12L10 19"/></svg></button>
+      <button class="slider-step" id="year-forward" type="button" aria-label="Next year" title="Next year"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 12H21M14 5L21 12L14 19"/></svg></button>
     </div>
   </div>
 </section>
@@ -894,15 +912,25 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
   <div class="w">
     <span class="ribbon">A chapter just for us</span>
     <span class="chapter-label">The little things</span>
-    <h2>What Makes You, You</h2>
-    <p class="subtitle">The details no timeline can measure—and the moments I want to keep forever.</p>
+    <h2>23 Things I Love About You</h2>
+    <p class="subtitle">One for each candle, and still only the beginning. Tap to discover them, one by one.</p>
     <div class="section-ornament">✦ ❦ ✦</div>
     <div class="card hl">
       <span class="chapter-label">Lamia &amp; Achraf</span>
       <h3>Your Name, My Favourite Word</h3>
       <p>Lamia: five letters, and yet they hold so much of what makes my world brighter. Your name is my favourite part of this story, and loving you is my favourite chapter.</p>
     </div>
-    <div class="g" id="adore-cards"></div>
+    <button class="card adore-reveal" id="adore-reveal" type="button" aria-label="Reveal the next thing I love about you" aria-live="polite" aria-atomic="true">
+      <span class="chapter-label" id="adore-count">23 little reasons</span>
+      <span class="adore-heart" aria-hidden="true">♥</span>
+      <span class="pf" id="adore-title">Ready, my love?</span>
+      <span class="sm" id="adore-text">Every reason leads back to you. Tap to open the first one.</span>
+    </button>
+    <div class="adore-dots" id="adore-dots" aria-hidden="true"></div>
+    <div class="slider-controls adore-controls" role="group" aria-label="Explore the things I love about you">
+      <button class="slider-step" id="adore-back" type="button" aria-label="Previous reason" disabled><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12H3M10 5L3 12L10 19"/></svg></button>
+      <button class="slider-step" id="adore-next" type="button">Start ♥</button>
+    </div>
     <div class="divider">— ✦ —</div>
     <span class="chapter-label">Our story, still unfolding</span>
     <div class="g" id="memory-cards"></div>
@@ -915,13 +943,12 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <span class="ribbon" style="background:var(--gold);color:#1a0a04">The birthday wish</span>
     <span class="chapter-label">Make a Wish</span>
     <h2 id="candle-title">Candles</h2>
-    <p class="subtitle" style="color:#c8a870">Tap the candles, or enable the microphone. Stay quiet during calibration, then blow steadily toward it for about one second. Audio is processed on your device, never recorded or uploaded.</p>
+    <p class="subtitle" style="color:#c8a870">Make a wish, then tap the button to blow out all the candles — or tap them one by one.</p>
     <div class="cd" id="cd"></div>
     <div class="blow-controls">
-      <button class="slider-step" id="blow-candles" type="button" aria-pressed="false">Enable blowing 🎤</button>
+      <button class="slider-step" id="blow-candles" type="button">Blow out all candles</button>
     </div>
-    <p class="sm" id="blow-status" role="status" aria-live="polite">Music pauses while listening and resumes after the candles go out if it was playing before.</p>
-    <div class="pf" id="wm" style="font-size:1.3em;color:var(--gold-light);font-style:italic;margin-top:20px;text-shadow:0 0 20px #c8960c66"></div>
+    <div class="pf" id="wm" role="status" aria-live="polite" style="font-size:1.3em;color:var(--gold-light);font-style:italic;margin-top:20px;text-shadow:0 0 20px #c8960c66"></div>
   </div>
 </section>
 
@@ -957,10 +984,29 @@ const C={
   wish:"Happy birthday, my love. May this year hold every dream you've dared to dream. You are my favourite story.",
   letter:"My dearest Lamia,\n\nOn the day you were born,\nbefore dawn in Marrakech,\na beautiful new story began.\n\nSomewhere in the Red City,\nthe best thing that would ever happen to me\nhad just arrived.\n\nHappy birthday, my love.\nI am so very glad you exist.\n\nWith all my love,\nAchraf",
   adored:[
-    ["Your laugh","The sound of your happiness is one of my favourite things."],
-    ["Your kind heart","The warmth you bring into the world makes it a brighter place."],
-    ["The way you see the world","There is something special about seeing life through your eyes."],
-    ["The little moments","Even an ordinary day feels special when I get to share it with you."]
+    ["Your laugh","A little sound, a completely different day. That's what your happiness does to mine."],
+    ["Your kind heart","You bring warmth into the smallest things. I love the person behind that kindness."],
+    ["Your beautiful mind","I love following a thought with you and discovering a turn I would never have found alone."],
+    ["The way you listen","With you, I don't have to make every thought perfect before I share it."],
+    ["Your patience","You give my thoughts room to untangle. I love that I can take my time with you."],
+    ["Your support","You make my dreams feel less like things I have to carry alone."],
+    ["Your determination","I admire the effort behind your dreams, even the parts nobody applauds."],
+    ["Your gentleness","There is a softness in the way you care that stays with me long after our conversations."],
+    ["Your thoughtfulness","You turn small details into reminders that someone cares. I notice, and I treasure them."],
+    ["Your humility","You have so much to be proud of, and I love how naturally you stay yourself."],
+    ["Your ambition","I love that there is a whole future in your eyes. I want to cheer for every step toward it."],
+    ["Your respect","The way you treat people makes me admire you beyond anything words or appearances could."],
+    ["Your generosity","Your time, your attention, your care: the things you give are the things that matter."],
+    ["Your calm","Talking to you can turn a crowded day into a moment where I can finally breathe."],
+    ["Your encouragement","Sometimes you lend me a little of your belief until I find my own again."],
+    ["Your steadiness","I love the comfort of knowing I can count on you. It makes the little things feel secure."],
+    ["Your passion","I love how much of yourself you put into the things that matter to you. That spark is beautiful."],
+    ["Your cuteness","You manage to be deeply admirable and ridiculously adorable. I don't stand a chance."],
+    ["Our conversations","One thought becomes another, and suddenly I wish the conversation didn't have to end."],
+    ["Your wisdom","You give me another way to look at things. I love what I learn just by knowing you."],
+    ["Your beauty","Yes, you are beautiful. And knowing who you are makes you even more beautiful to me."],
+    ["The way you see the world","Your perspective makes familiar things feel new. I love discovering life through your eyes."],
+    ["Simply you","Not just twenty-three qualities: the whole person they belong to. Loving you is my favourite chapter."]
   ],
   memories:[
     ["Every chapter","The moments we share are my favourite kind of story."],
@@ -1079,7 +1125,29 @@ function renderPersonalCards(selector,entries,eyebrow){
     container.append(card);
   });
 }
-renderPersonalCards('#adore-cards',C.adored,'I love');
+const adoreReveal=$('#adore-reveal'),adoreBack=$('#adore-back'),adoreNext=$('#adore-next'),adoreDots=$('#adore-dots');
+C.adored.forEach(()=>adoreDots.appendChild(document.createElement('span')));
+let adoreIndex=-1;
+function showAdoration(index){
+  adoreIndex=index;
+  const [title,text]=C.adored[index],last=index===C.adored.length-1;
+  $('#adore-count').textContent=(index+1)+' of '+C.adored.length;
+  $('#adore-title').textContent=title;
+  $('#adore-text').textContent=text;
+  adoreBack.disabled=index===0;
+  adoreNext.textContent=last?'Read again ♥':'Next ♥';
+  adoreReveal.setAttribute('aria-label',last?'Read the reasons again':'Reveal the next thing I love about you');
+  adoreReveal.classList.toggle('hl',last);
+  Array.from(adoreDots.children).forEach((dot,i)=>{
+    dot.classList.toggle('read',i<index);
+    dot.classList.toggle('current',i===index);
+  });
+  if(last)boom();
+}
+function nextAdoration(){showAdoration((adoreIndex+1)%C.adored.length)}
+adoreReveal.onclick=nextAdoration;
+adoreNext.onclick=nextAdoration;
+adoreBack.onclick=()=>showAdoration(Math.max(0,adoreIndex-1));
 renderPersonalCards('#memory-cards',C.memories,'For us');
 
 const ex=C.exact;
@@ -1263,127 +1331,23 @@ const ek=$('#ec'),eg=ek.getContext('2d'),EY=new Array(400).fill(0.5);
 /* ===== CANDLES ===== */
 let left=upcomingAge;
 $('#cd').innerHTML=Array.from({length:upcomingAge},(_,i)=>'<button class="c" type="button" aria-label="Blow out candle '+(i+1)+'"></button>').join('');
-const blowButton=$('#blow-candles'),blowStatus=$('#blow-status');
-let blowSession=null;
-function stopBlowing(message,resumeMusic=false){
-  const session=blowSession;
-  blowSession=null;
-  blowButton.textContent='Enable blowing 🎤';
-  blowButton.setAttribute('aria-pressed','false');
-  blowButton.disabled=left===0;
-  if(message)blowStatus.textContent=message;
-  if(!session)return;
-  cancelAnimationFrame(session.frame);
-  clearTimeout(session.timeout);
-  if(session.stream)session.stream.getTracks().forEach(track=>track.stop());
-  if(session.source)session.source.disconnect();
-  if(session.context.state!=='closed')session.context.close().catch(error=>{
-    console.error('Microphone audio cleanup failed:',error);
-    blowStatus.textContent='Could not close the audio processor. Microphone tracks have been stopped.';
-  });
-  if(resumeMusic&&session.wasPlaying&&!document.hidden){
-    song.play().catch(error=>{
-      console.error('Music resume after blowing failed:',error);
-      musicMessage('The music could not resume automatically. Use the music controls to start it.');
-    });
-  }
-}
+const blowButton=$('#blow-candles');
 function extinguishCandle(c){
   if(c.classList.contains('o'))return;
   c.classList.add('o');
   if(--left===0){
-    stopBlowing('All candles are out! Microphone stopped.',true);
+    blowButton.disabled=true;
+    blowButton.textContent='All candles are out';
     $('#wm').textContent=C.wish;boom();
   }
 }
 document.querySelectorAll('.c').forEach(c=>c.onclick=()=>extinguishCandle(c));
-blowButton.onclick=async()=>{
-  if(blowSession){stopBlowing('Microphone stopped. You can still tap the candles.');return}
-  if(left===0)return;
-  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
-  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!AudioContextClass){
-    blowStatus.textContent='Microphone blowing is unavailable in this browser. Open the HTTPS link in Chrome, or tap the candles.';
-    return;
-  }
-  let session;
-  try{
-    session={context:new AudioContextClass(),stream:null,source:null,frame:0,timeout:0,wasPlaying:!song.paused};
-    blowSession=session;
-    blowButton.textContent='Stop listening';
-    blowButton.setAttribute('aria-pressed','true');
-    blowStatus.textContent='Allow microphone access to enable blowing. Tap Stop listening to cancel.';
-    song.pause();
-    await session.context.resume();
-    if(blowSession!==session)return;
-    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
-    if(blowSession!==session){stream.getTracks().forEach(track=>track.stop());return}
-    session.stream=stream;
-    const analyser=session.context.createAnalyser();
-    analyser.fftSize=2048;
-    session.source=session.context.createMediaStreamSource(stream);
-    session.source.connect(analyser);
-    const samples=new Float32Array(analyser.fftSize);
-    const frequencies=new Float32Array(analyser.frequencyBinCount);
-    const bandStart=Math.ceil(200*analyser.fftSize/session.context.sampleRate);
-    const bandEnd=Math.min(frequencies.length,Math.floor(8000*analyser.fftSize/session.context.sampleRate)+1);
-    const highStart=Math.ceil(1500*analyser.fftSize/session.context.sampleRate);
-    let sustainedSince=null,calibrationStart=null,noiseSum=0,noiseFrames=0,ambientRms=0;
-    blowStatus.textContent='Calibrating: stay quiet for one second before blowing.';
-    session.timeout=setTimeout(()=>stopBlowing('Listening timed out. Try again, or tap the candles.'),20000);
-    stream.getAudioTracks().forEach(track=>track.addEventListener('ended',()=>{
-      if(blowSession===session)stopBlowing('Microphone disconnected. Try again, or tap the candles.');
-    }));
-    function detectBlow(time){
-      if(blowSession!==session)return;
-      analyser.getFloatTimeDomainData(samples);
-      analyser.getFloatFrequencyData(frequencies);
-      const rms=Math.sqrt(samples.reduce((sum,value)=>sum+value*value,0)/samples.length);
-      if(calibrationStart===null)calibrationStart=time;
-      if(time-calibrationStart<1000){
-        noiseSum+=rms*rms;noiseFrames++;
-        session.frame=requestAnimationFrame(detectBlow);
-        return;
-      }
-      if(noiseFrames){
-        ambientRms=Math.sqrt(noiseSum/noiseFrames);
-        noiseFrames=0;
-        blowStatus.textContent='Ready: blow steadily toward the microphone for about one second. Listening stops automatically.';
-      }
-      let total=0,high=0,logPower=0;
-      for(let index=bandStart;index<bandEnd;index++){
-        const power=10**(Math.max(frequencies[index],-120)/10);
-        total+=power;
-        logPower+=Math.log(power);
-        if(index>=highStart)high+=power;
-      }
-      const bandSize=bandEnd-bandStart;
-      const flatness=Math.exp(logPower/bandSize)/(total/bandSize);
-      // Voiced speech has harmonic peaks; blowing is sustained, broadband noise.
-      if(rms>Math.max(.06,ambientRms*3)&&flatness>.25&&high/total>.25){
-        if(sustainedSince===null)sustainedSince=time;
-        if(time-sustainedSince>=600){
-          document.querySelectorAll('.c:not(.o)').forEach(extinguishCandle);
-          return;
-        }
-      }else sustainedSince=null;
-      session.frame=requestAnimationFrame(detectBlow);
-    }
-    session.frame=requestAnimationFrame(detectBlow);
-  }catch(error){
-    if(session&&blowSession!==session)return;
-    console.error('Candle microphone failed:',error);
-    stopBlowing(error.name==='NotAllowedError'
-      ?'Microphone permission was denied. You can still tap the candles.'
-      :'Microphone could not start. Try again, or tap the candles.');
-  }
-};
+blowButton.onclick=()=>document.querySelectorAll('.c:not(.o)').forEach(extinguishCandle);
 song.addEventListener('play',()=>{
   if(document.hidden)song.pause();
-  else if(blowSession)stopBlowing('Microphone stopped because music was started. Tap the candles or enable blowing again.');
 });
 function stopPageAudio(){
   song.pause();
-  stopBlowing('Microphone stopped. Enable blowing again when you return.');
 }
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPageAudio()});
 addEventListener('pagehide',stopPageAudio);
