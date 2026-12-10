@@ -371,6 +371,9 @@ body::before{opacity:.13;mix-blend-mode:screen}
     linear-gradient(145deg,#120d19,#1c1323 60%,#120d19);
 }
 .book-page.marrakech-page::before{
+  bottom:auto;width:100%;aspect-ratio:2/3;max-height:1000px;
+  -webkit-mask-image:linear-gradient(#000 65%,transparent);
+  mask-image:linear-gradient(#000 65%,transparent);
   background:
     linear-gradient(180deg,#100b1880,#100b18a0 55%,#100b18b8),
     url("marrakech-background.jpg") center top / cover no-repeat;
@@ -399,11 +402,10 @@ body::before{opacity:.13;mix-blend-mode:screen}
 .mountain-day{
   position:relative;overflow:hidden;margin-top:28px;padding:38px;
   border:1px solid #e7b87488;border-radius:20px;
-  background:
-    linear-gradient(110deg,#100b18a6,#100b1878),
-    url("mountain-background.jpg") center / cover no-repeat;
+  background:#160f20;
   box-shadow:0 12px 30px #05020b55;
 }
+.mountain-day img{display:block;width:100%;height:auto;margin-bottom:24px;border-radius:12px}
 .mountain-day p{max-width:680px}
 .book-page h1,.book-page h2,.book-page.dark h1,.book-page.dark h2{color:#fff1f5}
 .book-page.dark h2{color:var(--gold-light);text-shadow:0 0 32px #e7b87438}
@@ -655,6 +657,7 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
       <span class="sm">On that Thursday, King Mohammed VI was leading Morocco through a transformative period — the new Family Code (Moudawwana) that would grant women unprecedented rights was being debated in parliament. You were born into a country on the cusp of change.</span>
     </div>
     <div class="mountain-day">
+      <img src="mountain-background.jpg" alt="Mountain landscape" loading="lazy">
       <span class="chapter-label">11 December · A beautiful coincidence</span>
       <h2>Born on International Mountain Day</h2>
       <p>Your birthday shares its date with a day dedicated to the world's mountains and the people and nature they sustain. Even more special: the first International Mountain Day was observed in 2003, the very year you arrived.</p>

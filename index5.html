@@ -1,0 +1,1398 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The Day You Arrived — A Story</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=IM+Fell+English:ital@0;1&family=Playfair+Display:ital,wght@0,600;0,900;1,500;1,700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+/* ===== ROOTS & THEME ===== */
+:root{
+  --parchment:#f5e6c8;--parchment2:#ede0b8;--ink:#2c1a0e;--ink-faded:#6b4c2a;
+  --gold:#c8960c;--gold-light:#f0c040;--crimson:#8b1a1a;--aged:#9e7b4a;
+  --shadow:#00000066;--sepia-dark:#3d2b1f;--page:#f9eed8;
+  --accent-blue:#1a3a5c;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+
+/* ===== BODY & BACKGROUND ===== */
+body{
+  margin:0;
+  background:#1a0f08;
+  color:var(--ink);
+  font:17px/1.75 'IM Fell English',Georgia,serif;
+  overflow-x:hidden;
+  position:relative;
+}
+body.book-locked{overflow:hidden}
+/* Parchment noise texture overlay */
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+  opacity:0.4;mix-blend-mode:multiply;
+}
+
+/* ===== FIXED UI ===== */
+#bg{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#sp{position:fixed;top:0;left:0;height:4px;width:0;background:linear-gradient(90deg,var(--gold),var(--crimson),var(--gold));z-index:50;box-shadow:0 0 8px var(--gold)}
+canvas#cf{position:fixed;inset:0;z-index:45;pointer-events:none;width:100%;height:100%}
+main,header{position:relative;z-index:2}
+
+/* ===== GATE / INTRO ===== */
+#gate{
+  position:fixed;inset:0;z-index:60;
+  background:radial-gradient(ellipse at 50% 60%,#2c1a0e 0%,#0d0804 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:32px;transition:opacity 1.6s ease;
+}
+#gate.x{opacity:0;pointer-events:none}
+#gate h1{
+  font:italic 700 clamp(28px,7vw,58px)/1.1 'Cinzel Decorative',serif;
+  color:var(--gold-light);
+  text-shadow:0 0 60px #c8960c99,0 2px 8px #000;
+  margin:.4em 0 .2em;
+  letter-spacing:.05em;
+}
+#gate .sub-gate{color:#c8a870;font:italic 1.1em 'IM Fell English',serif;margin:0 0 32px;max-width:460px;line-height:1.6}
+#gate .ornament{color:var(--gold);font-size:2.2em;letter-spacing:.4em;margin-bottom:16px;text-shadow:0 0 20px var(--gold)}
+.enter-btn{
+  font:'Cinzel Decorative',serif;font-size:1em;font-weight:700;
+  background:linear-gradient(135deg,#c8960c,#f0c040,#c8960c);
+  color:#1a0a04;border:none;border-radius:4px;
+  padding:16px 42px;cursor:pointer;letter-spacing:.12em;text-transform:uppercase;
+  box-shadow:0 0 50px #c8960c88,0 4px 20px #000a;
+  position:relative;overflow:hidden;
+  animation:glow-btn 2.5s infinite;
+}
+.enter-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,#fff4,transparent);transform:translateX(-100%);animation:sheen 3s infinite}
+@keyframes sheen{to{transform:translateX(100%)}}
+@keyframes glow-btn{50%{box-shadow:0 0 80px #f0c040cc,0 4px 20px #000a}}
+
+/* ===== PAGE / SECTION SYSTEM ===== */
+.book-page{
+  min-height:100vh;
+  background:linear-gradient(160deg,var(--parchment) 0%,var(--page) 50%,var(--parchment2) 100%);
+  position:relative;overflow:hidden;
+  padding:70px 24px 90px;
+  border-top:3px solid var(--gold);
+  box-shadow:0 -6px 40px #0009,0 6px 40px #0009;
+  margin-bottom:0;
+}
+.book-page::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:
+    linear-gradient(90deg,#0004 0%,transparent 4%,transparent 96%,#0004 100%),
+    linear-gradient(0deg,#0003 0%,transparent 6%,transparent 94%,#0003 100%);
+}
+/* Page edge lines */
+.book-page::after{
+  content:"";position:absolute;left:50px;top:0;bottom:0;width:1px;
+  background:linear-gradient(to bottom,transparent,#c8960c44 20%,#c8960c44 80%,transparent);
+  pointer-events:none;
+}
+
+/* Dark pages */
+.book-page.dark{
+  background:linear-gradient(160deg,#1a0f08,#0d0804 60%,#1a0f08);
+  color:var(--parchment);
+  border-color:#c8960c44;
+}
+.book-page.dark::after{background:linear-gradient(to bottom,transparent,#c8960c33 20%,#c8960c33 80%,transparent)}
+
+.w{max-width:860px;margin:0 auto;position:relative;z-index:1}
+
+/* ===== CHAPTER HEADERS ===== */
+.chapter-label{
+  font:'Cinzel Decorative',serif;font-size:.7em;font-weight:700;
+  color:var(--gold);letter-spacing:.35em;text-transform:uppercase;
+  display:block;margin-bottom:12px;
+  text-shadow:0 0 20px var(--gold);
+}
+h1,h2{
+  font:'Cinzel Decorative',serif;
+  margin:.1em 0 .5em;line-height:1.1;
+}
+h1{font-size:clamp(32px,8vw,72px);color:var(--sepia-dark)}
+h2{font-size:clamp(24px,5vw,46px);color:var(--sepia-dark)}
+.book-page.dark h2{color:var(--gold-light);text-shadow:0 0 30px #c8960c66}
+.book-page.dark h1{color:var(--parchment)}
+
+.subtitle{color:var(--ink-faded);font-style:italic;margin:0 0 28px;font-size:1.05em}
+.dark .subtitle{color:#c8a870}
+
+/* Decorative divider */
+.divider{
+  text-align:center;margin:28px 0;color:var(--gold);font-size:1.6em;letter-spacing:.5em;
+  text-shadow:0 0 14px var(--gold);opacity:.7;
+}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  background:
+    radial-gradient(ellipse at 50% 70%,#c8960c18 0%,transparent 60%),
+    linear-gradient(180deg,#f9eed8 0%,#f5e6c8 100%);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:60px 24px;position:relative;overflow:hidden;
+}
+.hero::before{
+  content:"";position:absolute;inset:-30%;
+  background:repeating-conic-gradient(from 0deg at 50% 45%,#c8960c0e 0 8deg,transparent 8deg 16deg);
+  animation:spin 90s linear infinite;z-index:0;pointer-events:none;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-content{position:relative;z-index:1}
+#yr{
+  font:900 clamp(100px,30vw,230px)/1 'Cinzel Decorative',serif;
+  color:var(--gold);
+  filter:blur(4px);
+  text-shadow:0 0 80px #c8960c99,0 4px 30px #0004;
+  transition:filter 1.2s;
+  display:block;
+  margin-bottom:10px;
+}
+#yr.l{filter:none}
+.fd{opacity:0;transform:translateY(24px);transition:1.4s cubic-bezier(.22,1,.36,1)}
+.on .fd,.fd.on{opacity:1;transform:none}
+.hero h1{color:var(--sepia-dark);text-shadow:0 2px 20px #0003}
+#sub{font-style:italic;font-size:1.15em;color:var(--ink-faded);margin:.5em 0}
+.scroll-hint{color:var(--aged);font-style:italic;font-size:.9em;animation:bob 2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* ===== SCROLL REVEAL ===== */
+.rv{opacity:0;transform:translateY(36px);transition:1.1s cubic-bezier(.22,1,.36,1)}
+.rv.on{opacity:1;transform:none}
+
+/* ===== CARDS ===== */
+.g{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin:20px 0}
+.card{
+  background:rgba(255,255,255,0.55);
+  border:1px solid var(--gold);
+  border-radius:4px;padding:22px 20px;
+  backdrop-filter:blur(4px);
+  box-shadow:2px 4px 20px #0001,inset 0 1px 0 #fff8;
+  position:relative;
+  transition:transform .3s,box-shadow .3s;
+}
+.card:hover{transform:translateY(-2px);box-shadow:2px 8px 28px #0002}
+.card::before{
+  content:"";position:absolute;top:8px;left:8px;right:8px;bottom:8px;
+  border:1px solid #c8960c33;border-radius:2px;pointer-events:none;
+}
+.dark .card{background:rgba(20,10,4,0.7);border-color:#c8960c66;color:var(--parchment)}
+
+/* Number cards */
+.num{font:900 36px/1 'Cinzel Decorative',serif;color:var(--gold);display:block;margin-bottom:4px}
+.sm{font-size:.82em;color:var(--ink-faded);font-style:italic}
+.dark .sm{color:#c8a870}
+
+/* ===== FLIP CARDS ===== */
+.fl{border:0;background:none;padding:0;font:inherit;color:inherit;text-align:left;cursor:pointer;perspective:900px;height:180px;box-shadow:none;animation:none;border-radius:0}
+.fi{position:relative;width:100%;height:100%;transition:.7s;transform-style:preserve-3d}
+.fl.f .fi{transform:rotateY(180deg)}
+.fa,.fb{position:absolute;inset:0;backface-visibility:hidden;border-radius:4px;padding:18px;border:1px solid var(--gold);display:flex;flex-direction:column;justify-content:center}
+.fa{background:rgba(255,255,255,0.6)}
+.fa b{font:700 1.1em 'Cinzel Decorative',serif;color:var(--gold);display:block;margin-bottom:6px}
+.fb{transform:rotateY(180deg);background:var(--gold);color:#1a0a04;font-style:italic}
+
+/* ===== TIMELINE ===== */
+.tl{list-style:none;padding:0;margin:20px 0;border-left:2px solid var(--gold);position:relative}
+.tl li{padding:0 0 24px 28px;position:relative;opacity:0;transform:translateX(-18px);transition:.8s}
+.rv.on .tl li{opacity:1;transform:none}
+.tl li::before{content:"✦";position:absolute;left:-12px;top:4px;color:var(--gold);font-size:.7em;width:22px;text-align:center;background:var(--parchment);line-height:22px}
+.dark .tl li::before{background:#0d0804}
+.tl b{color:var(--crimson);font-style:normal}
+
+/* ===== HIGHLIGHTED CARD ===== */
+.hl{border-color:var(--crimson);background:#8b1a1a12}
+.dark .hl{background:#8b1a1a44;border-color:var(--crimson)}
+.yb{display:inline-block;background:var(--gold);color:#1a0a04;border-radius:2px;font:700 .7em 'Cinzel Decorative',serif;padding:3px 10px;margin-bottom:8px;letter-spacing:.08em}
+
+/* ===== LETTER ===== */
+.lt{
+  font:italic 500 clamp(1.05em,2.5vw,1.4em)/1.75 'IM Fell English',serif;
+  white-space:pre-line;min-height:280px;
+  color:var(--sepia-dark);max-width:640px;margin:0 auto;
+  text-align:center;position:relative;padding:56px 20px;
+}
+.lt::before,.lt::after{
+  content:"❧";position:absolute;color:var(--gold);font-size:2em;opacity:.5;
+}
+.lt::before{top:0;left:50%;transform:translateX(-50%)}
+.lt::after{bottom:0;left:50%;transform:translateX(-50%) rotate(180deg)}
+
+/* ===== CANDLES ===== */
+.cd{display:flex;flex-wrap:wrap;gap:10px 8px;justify-content:center;margin:24px 0}
+.c{
+  width:28px;height:72px;
+  background:linear-gradient(90deg,#8b1a1a,#ff7a9c,#8b1a1a);
+  border-radius:4px;position:relative;cursor:pointer;margin-top:28px;
+  padding:0;border:0;box-shadow:0 2px 8px #0004;animation:none;
+}
+.c::before{
+  content:"";position:absolute;left:7px;top:-30px;width:14px;height:28px;
+  border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+  background:radial-gradient(#fff 10%,#ffb703 50%,#ff6a00);
+  box-shadow:0 0 25px #ffb703,0 0 50px #ff880066;
+  animation:fk .35s infinite alternate;transform-origin:bottom;
+}
+.c.o::before{display:none}
+@keyframes fk{to{transform:scale(1.15,.88) rotate(5deg)}}
+
+/* ===== TIME SLIDER ===== */
+#tm{min-height:160px;text-align:center;padding:20px}
+#ty{font:900 80px/1 'Cinzel Decorative',serif;color:var(--gold)}
+input[type=range]{width:100%;accent-color:var(--gold);height:40px;margin:12px 0}
+.dark input[type=range]{filter:invert(1) sepia(1) hue-rotate(180deg)}
+
+/* ===== STARMAP ===== */
+#or circle{cursor:pointer;fill:#fff;filter:drop-shadow(0 0 3px #fff);transition:.3s}
+#or circle.s{fill:var(--gold);filter:drop-shadow(0 0 8px var(--gold))}
+#or line{stroke:#c8960c44;stroke-width:.5}
+#or text{fill:#d7b77d;font-size:4.2px;pointer-events:none;font-family:'IM Fell English',serif;paint-order:stroke;stroke:#0d0825;stroke-width:.8px;stroke-linejoin:round}
+
+/* ===== ECG ===== */
+canvas.cv{width:100%;border-radius:4px;border:1px solid var(--gold);display:block}
+#ec{width:100%;height:150px;background:#021a10;border:1px solid #0d4a22;border-radius:8px;display:block}
+
+/* ===== ORNAMENTAL BORDER FOR SECTIONS ===== */
+.section-ornament{text-align:center;font-size:1.4em;color:var(--gold);letter-spacing:.6em;margin:20px 0;text-shadow:0 0 14px var(--gold);opacity:.6}
+
+/* ===== SCROLL PROGRESS ===== */
+
+/* ===== FEATHER/PARTICLE EFFECTS ===== */
+.fe{position:fixed;bottom:-60px;z-index:0;pointer-events:none;opacity:0;animation:fe linear forwards}
+@keyframes fe{10%{opacity:.8}to{transform:translate(40px,-115vh) rotate(360deg);opacity:0}}
+.sp2{position:fixed;z-index:0;pointer-events:none;font-size:14px;animation:sq .9s forwards;transform:translate(-50%,-50%)}
+@keyframes sq{to{opacity:0;transform:translate(-50%,-90%) scale(.3)}}
+.hb{color:#8b1a1a;animation:hb .9s forwards}
+@keyframes hb{to{opacity:0;transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1.6)}}
+
+/* ===== WRIT QUOTE STYLE ===== */
+blockquote{
+  border-left:3px solid var(--gold);margin:20px 0 20px 20px;padding:10px 20px;
+  font-style:italic;color:var(--ink-faded);position:relative;
+}
+blockquote::before{content:"\201C";font-size:3em;color:var(--gold);opacity:.4;position:absolute;left:-10px;top:-10px;line-height:1}
+
+/* ===== HISTORICAL BADGE ===== */
+.hist-era{
+  display:inline-block;border:1px solid var(--crimson);
+  color:var(--crimson);border-radius:2px;
+  font:700 .68em 'Cinzel Decorative',serif;
+  padding:3px 10px;margin-bottom:10px;letter-spacing:.1em;text-transform:uppercase;
+}
+.dark .hist-era{border-color:#c06060;color:#c06060}
+
+/* ===== PHOTO FRAME CARDS ===== */
+.frame-card{
+  background:linear-gradient(135deg,#2c1a0e,#1a0f08);
+  border:3px double var(--gold);
+  border-radius:4px;padding:24px 22px;
+  box-shadow:0 0 40px #0008,inset 0 0 60px #c8960c08;
+  color:var(--parchment);position:relative;
+}
+.frame-card::after{
+  content:"";position:absolute;inset:8px;border:1px solid #c8960c44;border-radius:2px;pointer-events:none;
+}
+
+/* ===== WISHING WELL ===== */
+.pf{font:italic 700 clamp(22px,4vw,30px)/1.4 'Cinzel Decorative',serif}
+#wm{font-size:1.4em;color:var(--crimson);font-style:italic;margin-top:16px;min-height:40px}
+
+/* ===== RIBBONS ON SECTION TOPS ===== */
+.ribbon{
+  display:block;text-align:center;
+  font:700 .68em 'Cinzel Decorative',serif;
+  color:#1a0a04;background:var(--gold);
+  letter-spacing:.15em;padding:4px 24px;
+  margin:0 auto 20px;width:fit-content;
+  position:relative;
+}
+.ribbon::before,.ribbon::after{
+  content:"";position:absolute;top:0;bottom:0;width:16px;
+  background:var(--gold);clip-path:polygon(0 50%,100% 0,100% 100%);
+}
+.ribbon::before{right:100%}
+.ribbon::after{left:100%;transform:scaleX(-1)}
+
+
+/* ===== FOOTER ===== */
+footer{
+  background:#0d0804;color:#9e7b4a;text-align:center;
+  padding:60px 20px 80px;font-style:italic;
+  border-top:1px solid #c8960c44;
+  position:relative;z-index:2;
+}
+
+/* ===== WAVEFORM bars on gate ===== */
+.gate-wave{display:flex;gap:4px;align-items:flex-end;height:40px;margin:20px auto 32px;width:140px}
+.gate-wave span{flex:1;background:var(--gold);border-radius:2px;animation:wave var(--d) ease-in-out infinite alternate;opacity:.6}
+@keyframes wave{to{transform:scaleY(0.15)}}
+
+/* media query */
+@media(max-width:600px){.book-page::after{left:16px}.card{padding:16px 14px}}
+
+/* ===== CELESTIAL LOVE-LETTER REDESIGN ===== */
+:root{
+  --parchment:#f7edf0;--parchment2:#eadce5;--ink:#f7edf0;--ink-faded:#ddc8d6;
+  --gold:#e7b874;--gold-light:#ffe2ae;--crimson:#e77b9b;--aged:#c8a9ba;
+  --shadow:#05020b99;--sepia-dark:#fff1f5;--page:#211629;--accent-blue:#a88bff;
+}
+body{
+  background:#100b18;
+  color:var(--parchment);
+  font-family:Inter,Arial,sans-serif;
+  font-size:19px;
+}
+.sm,.dark .sm{font-size:.92em;line-height:1.7}
+.chapter-label{font-size:.76em}
+.ribbon{font-size:.75em}
+.fl{height:250px}
+.fa,.fb{overflow-y:auto}
+body::before{opacity:.13;mix-blend-mode:screen}
+#bg{opacity:.7}
+#sp{height:3px;background:linear-gradient(90deg,#e77b9b,#ffe2ae,#a88bff);box-shadow:0 0 16px #e77b9b99}
+.book-page,.book-page.dark{
+  background:
+    radial-gradient(ellipse at 82% 10%,#a88bff12,transparent 34%),
+    linear-gradient(145deg,#211629 0%,#17101f 55%,#211629 100%);
+  color:var(--parchment);
+  border-top:1px solid #e7b87455;
+  padding:100px 24px;
+  box-shadow:0 24px 80px #05020b55;
+}
+.book-page::before{background:linear-gradient(90deg,#0002,transparent 8%,transparent 92%,#0002)}
+.book-page::after{display:none}
+.book-page.dark{
+  background:
+    radial-gradient(ellipse at 15% 80%,#e77b9b13,transparent 38%),
+    linear-gradient(145deg,#120d19,#1c1323 60%,#120d19);
+}
+.book-page.marrakech-page::before{
+  background:
+    linear-gradient(180deg,#100b1880,#100b18a0 55%,#100b18b8),
+    url("marrakech-background.jpg") center top / cover no-repeat;
+}
+.book-page.year-page::before{
+  background:
+    linear-gradient(180deg,#100b18ba,#100b18e8 55%,#100b18f0),
+    url("birthday-mars.jpg") center top / cover no-repeat;
+}
+.people-page .card{background:#160f20eb}
+.people-page .person-card{padding:0;overflow:hidden}
+.person-card .portrait{display:block;width:100%;height:230px;object-fit:cover;object-position:center 25%}
+.person-card .person-content{padding:22px}
+.film-card .film-art{
+  display:block;width:100%;height:auto;
+  margin-bottom:18px;border:1px solid #e7b87455;border-radius:10px;
+}
+.historical-photo-card{margin:24px 0}
+.historical-photo{max-width:740px;margin:14px auto 0}
+.historical-photo img{
+  display:block;width:100%;height:auto;border:1px solid #e7b87455;
+  border-radius:14px;box-shadow:0 16px 38px #05020b55;
+}
+.historical-photo figcaption{margin-top:10px;text-align:center;color:#d7c2d0;font-size:.82em}
+.marrakech-page .card{background:#160f20c9}
+.mountain-day{
+  position:relative;overflow:hidden;margin-top:28px;padding:38px;
+  border:1px solid #e7b87488;border-radius:20px;
+  background:
+    linear-gradient(110deg,#100b18a6,#100b1878),
+    url("mountain-background.jpg") center / cover no-repeat;
+  box-shadow:0 12px 30px #05020b55;
+}
+.mountain-day p{max-width:680px}
+.book-page h1,.book-page h2,.book-page.dark h1,.book-page.dark h2{color:#fff1f5}
+.book-page.dark h2{color:var(--gold-light);text-shadow:0 0 32px #e7b87438}
+.book-page .subtitle,.book-page.dark .subtitle{color:#d7c2d0}
+.chapter-label{color:var(--gold-light);text-shadow:0 0 22px #e7b87455}
+.ribbon{
+  color:#211629;background:linear-gradient(100deg,#e7b874,#ffe2ae,#e7b874);
+  border-radius:999px;padding:7px 22px;box-shadow:0 4px 24px #e7b87425;
+}
+.ribbon::before,.ribbon::after{display:none}
+.card,.dark .card{
+  color:var(--parchment);background:linear-gradient(145deg,#ffffff0d,#ffffff05);
+  border:1px solid #e7b87445;border-radius:16px;padding:24px;
+  backdrop-filter:blur(12px);box-shadow:0 16px 38px #05020b38,inset 0 1px #ffffff12;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 22px 48px #05020b66,0 0 28px #e7b87416}
+.card::before{inset:7px;border-color:#ffe2ae0c;border-radius:11px}
+.sm,.dark .sm{color:#d7c2d0}
+.num{color:var(--gold-light);text-shadow:0 0 22px #e7b87435}
+.section-ornament,.divider{color:var(--gold-light);text-shadow:0 0 18px #e7b87466}
+.tl{border-color:#e7b87477}
+.tl li::before{background:#211629;color:var(--gold-light)}
+.dark .tl li::before{background:#120d19}
+.tl b{color:#ffabc2}
+.hl,.dark .hl{background:linear-gradient(135deg,#e77b9b1c,#e7b8740b);border-color:#e77b9b99}
+.yb{background:#e7b874;color:#211629;border-radius:999px}
+.frame-card{
+  background:linear-gradient(145deg,#24172c,#120d19);
+  border:1px solid #e7b87455;border-radius:18px;
+  box-shadow:0 16px 42px #05020b66,inset 0 0 50px #e7b87408;
+}
+.hist-era{color:#ffabc2;border-color:#e77b9b;border-radius:999px}
+.lt{color:#fff1f5}
+blockquote{color:#e5ccda}
+#gate{
+  background:
+    radial-gradient(ellipse at 50% 24%,#dfc8d5 0%,#c8a9ba 58%,#b28fa2 100%);
+  justify-content:safe center;overflow-y:auto;
+}
+#gate::before{
+  content:"";position:absolute;inset:-30%;
+  background:repeating-conic-gradient(from 0deg at 50% 50%,#3e29370a 0 1deg,transparent 1deg 12deg);
+  animation:spin 100s linear infinite;pointer-events:none;
+}
+#gate>*{position:relative}
+#gate h1{letter-spacing:.025em;color:#3e2937;text-shadow:0 2px 8px #fff8}
+#gate .gate-wave span{background:#7b5b6c}
+.enter-btn{
+  background:linear-gradient(110deg,#e77b9b,#ffe2ae 48%,#e7b874);
+  border-radius:999px;color:#211629;
+  box-shadow:0 0 45px #e77b9b55,0 10px 28px #0007;
+  animation:glow-btn 3s ease-in-out infinite;
+}
+#hero{
+  min-height:100svh;
+  background:
+    radial-gradient(ellipse at 50% 72%,#e77b9b22,transparent 42%),
+    radial-gradient(ellipse at 50% 35%,#a88bff1d,transparent 48%),
+    linear-gradient(180deg,#140e1b,#211629 55%,#17101f);
+  color:var(--parchment);
+}
+#hero::before{background:repeating-conic-gradient(from 0deg at 50% 45%,#ffe2ae0a 0 7deg,transparent 7deg 15deg)}
+#hero h1{color:#fff1f5;text-shadow:0 5px 35px #e77b9b44}
+#hero .subtitle{color:#e5ccda}
+#yr{color:#ffe2ae;text-shadow:0 0 90px #e7b87477,0 5px 30px #0008}
+.scroll-hint{color:#e5ccda}
+footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
+.fl{border-radius:16px}
+.fa,.fb{border-radius:16px;border-color:#e7b87477}
+.fa{background:#261a30;color:var(--parchment)}
+.fa b{color:var(--gold-light)}
+.fb{background:linear-gradient(135deg,#e77b9b,#e7b874);color:#211629}
+#rg{
+  appearance:none;-webkit-appearance:none;width:100%;height:44px;margin:12px 0 0;
+  background:transparent;cursor:grab;
+}
+#rg:active{cursor:grabbing}
+#rg:focus-visible{outline:2px solid var(--gold-light);outline-offset:4px;border-radius:8px}
+#rg::-webkit-slider-runnable-track{height:8px;background:#d7c2d066;border-radius:999px}
+#rg::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:38px;height:38px;margin-top:-15px;
+  border:3px solid #fff1d2;border-radius:50%;background:#e77b9b;
+  box-shadow:0 0 18px #e77b9b99,0 3px 10px #0008;
+}
+#rg::-moz-range-track{height:8px;background:#d7c2d066;border-radius:999px}
+#rg::-moz-range-thumb{
+  box-sizing:border-box;width:38px;height:38px;border:3px solid #fff1d2;
+  border-radius:50%;background:#e77b9b;box-shadow:0 0 18px #e77b9b99,0 3px 10px #0008;
+}
+.slider-years{display:flex;justify-content:space-between;color:var(--gold-light);font-size:.85em}
+.slider-controls{display:flex;justify-content:center;gap:14px;margin:14px auto 0}
+.slider-step{
+  display:grid;place-items:center;width:46px;height:40px;padding:0;
+  border:1px solid #e7b87477;border-radius:999px;
+  background:#261a30;color:var(--gold-light);
+  font:600 1.4em/1 'Inter',sans-serif;cursor:pointer;
+  transition:background .2s,border-color .2s,transform .2s,opacity .2s;
+}
+.slider-step:hover:not(:disabled){background:#e77b9b33;border-color:var(--gold-light);transform:translateY(-2px)}
+.slider-step:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
+.slider-step:disabled{opacity:.4;cursor:not-allowed}
+#ty{color:var(--gold-light)!important}
+.c{background:linear-gradient(90deg,#a84166,#ffabc2,#a84166);border-radius:8px}
+.c::before{background:radial-gradient(#fff 8%,#ffe2ae 48%,#ff7b5c);box-shadow:0 0 25px #ffe2ae,0 0 55px #ff7b5c55}
+#wm{color:var(--gold-light)!important}
+#ec{box-shadow:0 0 32px #3dff9a12}
+.music-card{display:grid;gap:14px}
+.music-heading p{margin:0;color:#e5ccda}
+#birthday-song{width:100%;max-width:500px}
+#music-status{
+  position:fixed;top:14px;right:14px;z-index:55;max-width:min(360px,calc(100vw - 28px));
+  padding:12px 16px;border:1px solid #e7b87488;border-radius:12px;
+  background:#160f20f2;color:#fff1f5;box-shadow:0 8px 28px #05020b88;font-size:.85em;
+}
+#music-status a{color:var(--gold-light)}
+@media(max-width:600px){
+  .book-page,.book-page.dark{padding:82px 20px}
+  .mountain-day{padding:26px 20px}
+  #music-status{top:10px;left:10px;right:10px;max-width:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body class="book-locked">
+<canvas id="bg"></canvas>
+<div id="sp"></div>
+<canvas id="cf" style="position:fixed;inset:0;z-index:45;pointer-events:none;width:100%;height:100%"></canvas>
+
+<!-- ===== GATE ===== -->
+<div id="gate">
+  <div style="color:#6f4f60;font-size:2.4em;letter-spacing:.5em;text-shadow:0 0 30px #6f4f60;margin-bottom:8px">✦ ✦ ✦</div>
+  <div style="font:.7em 'Cinzel Decorative',serif;letter-spacing:.4em;color:#6f4f60;text-transform:uppercase;margin-bottom:16px">A Time Capsule</div>
+  <h1 id="gh" style="color:#3e2937;text-shadow:0 2px 8px #fff8;font-size:clamp(24px,6vw,52px)"></h1>
+  <div class="gate-wave">
+    <span style="--d:0.6s;height:30%"></span><span style="--d:0.8s;height:70%"></span><span style="--d:0.5s;height:50%"></span>
+    <span style="--d:0.9s;height:90%"></span><span style="--d:0.7s;height:40%"></span><span style="--d:0.65s;height:80%"></span>
+    <span style="--d:0.75s;height:60%"></span>
+  </div>
+  <button class="enter-btn" id="en" type="button">📖 &nbsp;Open the Book</button>
+  <p style="color:#6f4f60;font-size:.8em;margin:8px 0;letter-spacing:.08em">The Day You Arrived ♪</p>
+</div>
+
+<div id="music-status" role="status" hidden>
+  <span id="music-status-text"></span> <a href="#ms">Music controls</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<header class="hero" id="hero" tabindex="-1" inert>
+  <div class="hero-content">
+    <div class="chapter-label fd" style="font-size:.65em;letter-spacing:.5em">Rewinding to…</div>
+    <div id="yr">2026</div>
+    <h1 class="fd" id="hero-date" style="transition-delay:.3s;font-size:clamp(28px,7vw,64px)">11 December</h1>
+    <p class="fd subtitle" style="transition-delay:.7s;font-size:1.1em" id="sub"></p>
+    <div class="fd" style="transition-delay:1.1s;margin-top:12px">
+      <div class="divider">✦ ✦ ✦</div>
+      <p class="scroll-hint" style="color:var(--aged);font-style:italic">Turn the page ↓</p>
+    </div>
+  </div>
+</header>
+
+<main inert>
+
+<!-- ===== CHAPTER 1: YOU IN NUMBERS ===== -->
+<section class="book-page rv" id="you">
+  <div class="w">
+    <span class="ribbon">Chapter I</span>
+    <span class="chapter-label">You, in numbers</span>
+    <h2>Everything Since That Thursday</h2>
+    <p class="subtitle">Time has been counting every second since the moment you arrived.</p>
+    <div class="section-ornament">❦</div>
+    <div class="g" id="nm"></div>
+    <div class="divider">— ✦ —</div>
+    <div class="g" style="margin-top:0">
+      <div class="card">
+        <span class="num" id="age-words" style="font-size:1.6em">—</span>
+        <div class="sm">Years of wisdom, wonder, and warmth — that's you.</div>
+      </div>
+      <div class="card">
+        <span class="num" id="winter-count">—</span>
+        <div class="sm">Northern Hemisphere winters that have passed since you arrived.</div>
+      </div>
+      <div class="card">
+        <span class="num" id="sunrise-count">—</span>
+        <div class="sm">Approximate sunrises since your first morning on Earth.</div>
+      </div>
+      <div class="card">
+        <span class="num" id="lunar-cycles">—</span>
+        <div class="sm">Approximate lunar cycles since you arrived.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 2: THE WORLD OF 2003 ===== -->
+<section class="book-page dark rv">
+  <div class="w">
+    <span class="ribbon" style="background:var(--crimson);color:var(--parchment)">Chapter II</span>
+    <span class="chapter-label">The World You Were Born Into</span>
+    <h2>December 2003 — The State of the World</h2>
+    <p class="subtitle">The planet held its breath, then exhaled. You arrived.</p>
+    <div class="divider">✦</div>
+    <div class="g">
+      <div class="card frame-card">
+        <div class="hist-era">Global Stage</div>
+        <b>Post-9/11 Era</b><br>
+        <span class="sm">The world was two years into the War on Terror. Coalition forces occupied Iraq. Kabul was rebuilding. The age of hyper-vigilance had begun reshaping air travel, borders, and politics.</span>
+      </div>
+      <div class="card frame-card">
+        <div class="hist-era">Technology</div>
+        <b>Web 2.0 Dawn</b><br>
+        <span class="sm">The internet was exploding. Skype launched in August 2003 — the first time strangers could video-call for free. The world was about to get smaller.</span>
+      </div>
+      <div class="card frame-card">
+        <div class="hist-era">Science</div>
+        <b>Human Genome Complete</b><br>
+        <span class="sm">In April 2003, scientists finished sequencing the 3 billion letters of human DNA — a map of life itself, completed months before you added your unique chapter to it.</span>
+      </div>
+      <div class="card frame-card">
+        <div class="hist-era">Space</div>
+        <b>Mars at Its Closest</b><br>
+        <span class="sm">In August 2003, Mars made its closest approach to Earth in 60,000 years — blazing red in the summer sky. Spirit and Opportunity were launched toward it. The cosmos celebrated your pending arrival.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 3: MOROCCO ===== -->
+<section class="book-page rv marrakech-page">
+  <div class="w">
+    <span class="ribbon">Chapter III</span>
+    <span class="chapter-label">Marrakech · That Week</span>
+    <h2>The Red City Welcomed You</h2>
+    <p class="subtitle">In Marrakech, under the winter sky, your story began.</p>
+    <div class="section-ornament">❦</div>
+    <ul class="tl" id="ma"></ul>
+    <div class="card historical-photo-card">
+      <span class="chapter-label">A glimpse of the city</span>
+      <figure class="historical-photo">
+        <img src="marrakech-december-3-2003.jpg" alt="View of Marrakech photographed on December 3, 2003." loading="lazy">
+        <figcaption>Marrakech, December 3, 2003 — eight days before you arrived.</figcaption>
+      </figure>
+    </div>
+    <div class="divider">— ✦ —</div>
+    <div class="card hl">
+      <span class="yb">December 11, 2003</span><br>
+      <b>Your Birth Day</b><br>
+      <span class="sm">On that Thursday, King Mohammed VI was leading Morocco through a transformative period — the new Family Code (Moudawwana) that would grant women unprecedented rights was being debated in parliament. You were born into a country on the cusp of change.</span>
+    </div>
+    <div class="mountain-day">
+      <span class="chapter-label">11 December · A beautiful coincidence</span>
+      <h2>Born on International Mountain Day</h2>
+      <p>Your birthday shares its date with a day dedicated to the world's mountains and the people and nature they sustain. Even more special: the first International Mountain Day was observed in 2003, the very year you arrived.</p>
+      <p>With the High Atlas rising beyond Marrakech, it feels like your story began under the watch of something truly extraordinary.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 4: THE WEATHER ===== -->
+<section class="book-page dark rv">
+  <div class="w">
+    <span class="ribbon" style="background:var(--accent-blue);color:var(--parchment)">Chapter IV</span>
+    <span class="chapter-label">Morocco · That Day</span>
+    <h2>The Weather You Were Born Into</h2>
+    <p class="subtitle" id="ws"></p>
+    <canvas class="cv" id="wc" width="800" height="300"></canvas>
+    <div class="g" style="margin-top:16px">
+      <div class="card">
+        <div class="num" id="hi"></div>
+        <div id="wd"></div>
+      </div>
+      <div class="card" style="display:flex;gap:16px;align-items:center">
+        <canvas id="mc" width="120" height="120" style="flex:none"></canvas>
+        <div><b>The Moon</b><br><span class="sm">Waning gibbous, roughly 89–95% illuminated over December 11, depending on the hour. The full moon had occurred on December 8; it rose later in the evening, keeping watch.</span></div>
+      </div>
+      <div class="card">
+        <b>🏔️ The High Atlas</b><br>
+        <span class="sm">South of Marrakech, the Atlas Mountains rise beyond the city. On a clear day, their winter silhouettes frame the horizon.</span><br><br>
+        <b>✨ Your Sky</b><br>
+        <span class="sm">Your Western zodiac sign is Sagittarius, the Archer; in the Chinese zodiac, the Year of the Goat. Astronomically, the Sun was in Ophiuchus that day.</span>
+      </div>
+      <div class="card">
+        <b>🌴 Marrakech in December</b><br>
+        <span class="sm">The ochre medina, palm-lined streets, the Koutoubia rising above the rooftops, and the distant Atlas: this is the city beneath the sky you were born under.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 5: THE HISTORICAL ERA SOUND ===== -->
+<section class="book-page rv" id="ms" style="background:linear-gradient(160deg,#2c1a0e,#1a0a04,#2c1a0e);color:var(--parchment)">
+  <div class="w">
+    <span class="ribbon" style="background:var(--crimson);color:var(--parchment)">Chapter V</span>
+    <span class="chapter-label">Our soundtrack</span>
+    <h2 style="color:var(--gold-light)">The Day You Arrived</h2>
+    <p class="subtitle" style="color:#c8a870">Your song, woven into the story of the day the world became brighter.</p>
+    <div class="divider">✦</div>
+    <div class="card music-card">
+      <div class="music-heading">
+        <span class="chapter-label">A little note, set to music</span>
+        <p>Your song accompanies the story. Use the controls below to pause or play it.</p>
+      </div>
+      <audio id="birthday-song" controls loop preload="none" src="song.mp3" aria-label="The Day You Arrived"></audio>
+    </div>
+    <div class="divider">— ✦ —</div>
+    <div class="g">
+      <div class="card" style="background:#0005;border-color:#c8960c44;color:var(--parchment)">
+        <b style="color:var(--gold)">🎧 Your song</b><br>
+        <span class="sm" style="color:#c8a870">“The Day You Arrived” plays while you explore the rest of the story.</span>
+      </div>
+      <div class="card" style="background:#0005;border-color:#c8960c44;color:var(--parchment)">
+        <b style="color:var(--gold)">💌 Made for you</b><br>
+        <span class="sm" style="color:#c8a870">A song title that sounds like the first page of your story—and a reminder that your arrival changed my world too.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 6: WORLD EVENTS THAT WEEK ===== -->
+<section class="book-page rv">
+  <div class="w">
+    <span class="ribbon">Chapter VI</span>
+    <span class="chapter-label">The World · That Week</span>
+    <h2>Meanwhile, Everywhere Else</h2>
+    <p class="subtitle">The week of your birth, 8–17 December 2003.</p>
+    <div class="section-ornament">❦</div>
+    <ul class="tl" id="wo"></ul>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 7: AT THE CINEMA ===== -->
+<section class="book-page dark rv">
+  <div class="w">
+    <span class="ribbon" style="background:#1a3a5c;color:var(--parchment)">Chapter VII</span>
+    <span class="chapter-label">At the Cinema</span>
+    <h2>Films Playing in Your First Days</h2>
+    <p class="subtitle" style="color:#c8a870">The silver screen was glowing as you arrived.</p>
+    <div class="g">
+      <div class="card frame-card film-card">
+        <img class="film-art" src="film-last-samurai.jpg" alt="The Last Samurai film cover">
+        🎬 <b style="color:var(--gold)">The Last Samurai</b><br><span class="sm" style="color:#c8a870">Tom Cruise's epic had just opened — honour, sacrifice, and the clash of old and new worlds. A film for a child born in a pivotal era.</span>
+      </div>
+      <div class="card frame-card film-card">
+        <img class="film-art" src="film-return-of-the-king.jpg" alt="The Return of the King film cover">
+        💍 <b style="color:var(--gold)">The Return of the King</b><br><span class="sm" style="color:#c8a870">Arrived in cinemas on 17 December — just six days after you. It swept 11 Oscars, including Best Picture. It was a great year for grand finales and new beginnings.</span>
+      </div>
+      <div class="card frame-card film-card">
+        <img class="film-art" src="film-love-actually.jpg" alt="Love Actually film cover">
+        🎄 <b style="color:var(--gold)">Love Actually</b><br><span class="sm" style="color:#c8a870">Still warming cinemas that winter with its belief that love, in all its messy forms, is everywhere — which feels right.</span>
+      </div>
+      <div class="card frame-card film-card">
+        <img class="film-art" src="film-elf.jpg" alt="Elf film cover">
+        🧝 <b style="color:var(--gold)">Elf</b><br><span class="sm" style="color:#c8a870">Will Ferrell in full festive chaos. December 2003 had a sense of humour.</span>
+      </div>
+      <div class="card frame-card film-card">
+        <img class="film-art" src="film-master-and-commander.jpg" alt="Master and Commander film cover">
+        🏔️ <b style="color:var(--gold)">Master and Commander</b><br><span class="sm" style="color:#c8a870">Russell Crowe commanding the high seas — an epic of duty and adventure.</span>
+      </div>
+      <div class="card frame-card film-card">
+        <img class="film-art" src="film-somethings-gotta-give.jpg" alt="Something's Gotta Give film cover">
+        🕵️ <b style="color:var(--gold)">Something's Gotta Give</b><br><span class="sm" style="color:#c8a870">Jack Nicholson and Diane Keaton. That winter also had romance — just like this capsule.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 8: BORN THE SAME YEAR ===== -->
+<section class="book-page rv year-page">
+  <div class="w">
+    <span class="ribbon">Chapter VIII</span>
+    <span class="chapter-label">Born the Same Year</span>
+    <h2>Things Exactly Your Age</h2>
+    <p class="subtitle">Tap each card to flip it.</p>
+    <div class="g" id="fc"></div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 9: FAMOUS BIRTHDAYS ===== -->
+<section class="book-page dark rv people-page">
+  <div class="w">
+    <span class="ribbon" style="background:var(--gold);color:#1a0a04">Chapter IX</span>
+    <span class="chapter-label">Stars Born on Your Day</span>
+    <h2>Your 11 December Star Club</h2>
+    <p class="subtitle" style="color:#c8a870">Famous souls who share your birthday, each with a story of their own.</p>
+    <div class="g" id="sb"></div>
+  </div>
+</section>
+
+<!-- ===== IN REMEMBRANCE ===== -->
+<section class="book-page rv">
+  <div class="w">
+    <span class="ribbon">A moment of remembrance</span>
+    <span class="chapter-label">11 December · Across the years</span>
+    <h2>Lives Remembered on This Day</h2>
+    <p class="subtitle">A quiet tribute to a few remarkable people whose lives ended on 11 December, in different years.</p>
+    <div class="g">
+      <article class="card">
+        <span class="yb">11 December 1964</span><br>
+        <b>Sam Cooke</b>
+        <p class="sm">An American singer and songwriter whose voice helped shape soul music and left a lasting mark on generations of artists.</p>
+      </article>
+      <article class="card">
+        <span class="yb">11 December 1965</span><br>
+        <b>Rafael Hernández Marín</b>
+        <p class="sm">A Puerto Rican songwriter whose compositions became enduring favourites across Latin America.</p>
+      </article>
+      <article class="card">
+        <span class="yb">11 December 2012</span><br>
+        <b>Ravi Shankar</b>
+        <p class="sm">An Indian sitar virtuoso and composer who introduced listeners around the world to the richness of Indian classical music.</p>
+      </article>
+      <article class="card">
+        <span class="yb">11 December 2012</span><br>
+        <b>Galina Vishnevskaya</b>
+        <p class="sm">A celebrated Russian soprano whose performances brought opera to audiences across the world.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 10: THE NIGHT SKY ===== -->
+<section class="book-page rv">
+  <div class="w">
+    <span class="ribbon">Chapter X</span>
+    <span class="chapter-label">The Sky That Night</span>
+    <h2>The Stars Above You When You Arrived</h2>
+    <p class="subtitle">Orion rose over the winter evening sky. This is a simplified illustration, not a scale sky map. Tap a star to explore its distance and the long journey of its light.</p>
+    <div class="card">
+      <svg id="or" viewBox="0 0 100 100" style="width:100%;max-height:440px;background:radial-gradient(ellipse at 50% 50%,#0d0825,#010108);border-radius:4px"></svg>
+      <div id="oi" style="min-height:80px;text-align:center;margin-top:12px"><span class="sm">Tap a star ✦</span></div>
+    </div>
+    <div class="g" style="margin-top:16px">
+      <div class="card">🪐 <b>Saturn</b><br><span class="sm">In Gemini, rising in the evening — three weeks before its opposition on 31 December. Saturn: the planet of discipline, time, and structure.</span></div>
+      <div class="card">🔴 <b>Mars</b><br><span class="sm">Still glowing after its exceptionally close approach that August — the nearest in nearly 60,000 years. Its light takes minutes to reach Earth, not millennia.</span></div>
+      <div class="card">🟡 <b>Jupiter</b><br><span class="sm">In Leo, rising around midnight — the planet of expansion, luck, and grand adventures.</span></div>
+      <div class="card">♐ <b>Sagittarius</b><br><span class="sm">Your Western zodiac sign is Sagittarius, the Archer. By astronomical constellation boundaries, the Sun was in Ophiuchus, so Sagittarius was too close to the Sun to see at night. Its direction leads toward the Milky Way's centre, about 26,000 light-years away.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 11: FOR A FUTURE DOCTOR ===== -->
+<section class="book-page dark rv">
+  <div class="w">
+    <span class="ribbon" style="background:var(--crimson);color:var(--parchment)">Chapter XI</span>
+    <span class="chapter-label">For a Future Doctor</span>
+    <h2>Medicine, From Your First Day to Now</h2>
+    <p class="subtitle" style="color:#c8a870">A little heartbeat for the doctor you are becoming.</p>
+    <canvas id="ec" width="800" height="150"></canvas>
+    <div class="card hl" style="margin:16px 0;background:#8b1a1a22;border-color:var(--crimson)">
+      <span class="yb" style="background:var(--crimson)">10 December 2003</span><br>
+      <b>The day before you were born</b>, the Nobel Prize in Medicine was presented in Stockholm to Paul Lauterbur and Peter Mansfield for inventing MRI — the scanner you will read on every ward of your career. The universe was preparing your tools before you even drew your first breath.
+    </div>
+    <ul class="tl" id="md"></ul>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 12: TIME MACHINE ===== -->
+<section class="book-page rv">
+  <div class="w">
+    <span class="ribbon">Chapter XII</span>
+    <span class="chapter-label">Time Machine</span>
+    <h2>Slide Through Your Life</h2>
+    <p class="subtitle">Drag the glowing circle to travel from 2003 to today.</p>
+    <div class="card" id="tm">
+      <div id="ty" style="font:900 80px/1 'Cinzel Decorative',serif;color:var(--gold)">2003</div>
+      <div class="pf" style="font-size:1.4em;margin:8px 0;color:var(--sepia-dark)" id="ta"></div>
+      <div id="tt" style="color:var(--ink-faded);font-style:italic"></div>
+    </div>
+    <input type="range" id="rg" min="2003" max="2026" value="2003" aria-label="Choose a year in your life">
+    <div class="slider-years" aria-hidden="true"><span>2003</span><span id="slider-end-year"></span></div>
+    <div class="slider-controls" role="group" aria-label="Move through years">
+      <button class="slider-step" id="year-back" type="button" aria-label="Previous year" title="Previous year">←</button>
+      <button class="slider-step" id="year-forward" type="button" aria-label="Next year" title="Next year">→</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER XIII: THE LITTLE THINGS ===== -->
+<section class="book-page dark rv" id="love-note">
+  <div class="w">
+    <span class="ribbon">A chapter just for us</span>
+    <span class="chapter-label">The little things</span>
+    <h2>What Makes You, You</h2>
+    <p class="subtitle">The details no timeline can measure—and the moments I want to keep forever.</p>
+    <div class="section-ornament">✦ ❦ ✦</div>
+    <div class="card hl">
+      <span class="chapter-label">Lamia &amp; Achraf</span>
+      <h3>Your Name, My Favourite Word</h3>
+      <p>Lamia: five letters, and yet they hold so much of what makes my world brighter. Your name is my favourite part of this story, and loving you is my favourite chapter.</p>
+    </div>
+    <div class="g" id="adore-cards"></div>
+    <div class="divider">— ✦ —</div>
+    <span class="chapter-label">Our story, still unfolding</span>
+    <div class="g" id="memory-cards"></div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 13: MAKE A WISH ===== -->
+<section class="book-page dark rv" style="text-align:center">
+  <div class="w">
+    <span class="ribbon" style="background:var(--gold);color:#1a0a04">The birthday wish</span>
+    <span class="chapter-label">Make a Wish</span>
+    <h2 id="candle-title">Candles</h2>
+    <p class="subtitle" style="color:#c8a870">Tap every candle to blow them out — one for each beautiful year.</p>
+    <div class="cd" id="cd"></div>
+    <div class="pf" id="wm" style="font-size:1.3em;color:var(--gold-light);font-style:italic;margin-top:20px;text-shadow:0 0 20px #c8960c66"></div>
+  </div>
+</section>
+
+<!-- ===== CHAPTER 14: LETTER ===== -->
+<section class="book-page rv" id="ls">
+  <div class="w" style="text-align:center">
+    <span class="ribbon">Chapter XIV — The Last Page</span>
+    <span class="chapter-label">For You</span>
+    <h2>One More Thing…</h2>
+    <div class="section-ornament" style="font-size:2em;margin:16px 0">❧</div>
+    <p class="lt" id="lt"></p>
+    <div class="section-ornament" style="font-size:2em;margin:24px 0">— ✦ —</div>
+    <div style="color:var(--aged);font-style:italic;font-size:.9em">
+      Every page of this book was written with love.
+    </div>
+  </div>
+</section>
+
+</main>
+<footer id="ft" inert></footer>
+
+<script>
+/* ===== PERSONALIZE HERE ===== */
+const C={
+  her:"Lamia",
+  me:"Achraf",
+  birth:"2003-12-11",
+  city:"Marrakech",
+  exact:{
+    hi:"17.2°C / 8.0°C",
+    desc:"Mean temperature: 11.6°C. Reported precipitation: 4.1 mm (0.16 in)."
+  },
+  wish:"Happy birthday, my love. May this year hold every dream you've dared to dream. You are my favourite story.",
+  letter:"My dearest Lamia,\n\nOn the day you were born,\nMarrakech was waking beneath the Atlas,\nand a beautiful new story began.\n\nSomewhere in the Red City,\nthe best thing that would ever happen to me\nhad just arrived.\n\nHappy birthday, my love.\nI am so very glad you exist.\n\nWith all my love,\nAchraf",
+  adored:[
+    ["Your laugh","The sound of your happiness is one of my favourite things."],
+    ["Your kind heart","The warmth you bring into the world makes it a brighter place."],
+    ["The way you see the world","There is something special about seeing life through your eyes."],
+    ["The little moments","Even an ordinary day feels special when I get to share it with you."]
+  ],
+  memories:[
+    ["Every chapter","The moments we share are my favourite kind of story."],
+    ["Wherever we are","Just having you in my life makes every day brighter."],
+    ["All the pages ahead","I look forward to making more memories with you."]
+  ]
+};
+/* ========================== */
+
+const $=s=>document.querySelector(s);
+const song=$('#birthday-song');
+function musicMessage(text){
+  $('#music-status-text').textContent=text;
+  $('#music-status').hidden=false;
+}
+song.addEventListener('playing',()=>{$('#music-status').hidden=true});
+song.addEventListener('error',()=>{
+  musicMessage('The song could not be loaded. Make sure song.mp3 is next to this HTML file.');
+});
+const b=new Date(C.birth+'T00:00:00'),now=new Date();
+const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const birthdayThisYear=new Date(now.getFullYear(),b.getMonth(),b.getDate());
+const nextBirthday=new Date(birthdayThisYear);
+if(birthdayThisYear<today)nextBirthday.setFullYear(nextBirthday.getFullYear()+1);
+const upcomingAge=nextBirthday.getFullYear()-b.getFullYear();
+const age=now.getFullYear()-b.getFullYear()-(today<birthdayThisYear?1:0);
+const days=Math.round((today-b)/864e5);
+const daysUntilBirthday=Math.round((nextBirthday-today)/864e5);
+const birthYear=b.getFullYear();
+const winterSeasons=now.getFullYear()-birthYear-(now.getMonth()<2?1:0);
+$('#gh').textContent='For '+C.her;
+$('#yr').textContent=now.getFullYear();
+$('#hero-date').innerHTML=new Intl.DateTimeFormat(undefined,{weekday:'long'}).format(b)+',<br>'+new Intl.DateTimeFormat(undefined,{day:'numeric',month:'long'}).format(b);
+$('#age-words').textContent=age;
+$('#sunrise-count').textContent='~'+days.toLocaleString();
+$('#lunar-cycles').textContent='~'+Math.floor(days/29.53).toLocaleString();
+$('#winter-count').textContent=winterSeasons.toLocaleString();
+$('#candle-title').textContent=upcomingAge+' Candle'+(upcomingAge===1?'':'s');
+
+/* ===== GATE ===== */
+$('#en').onclick=()=>{
+  song.play().catch(error=>{
+    if(error.name==='NotAllowedError'){
+      musicMessage('Your browser blocked the music. Use the music controls to start it.');
+    }else{
+      musicMessage('The song could not be played. Make sure song.mp3 is next to this HTML file.');
+    }
+    console.error('Birthday song playback failed:',error);
+  });
+  document.body.classList.remove('book-locked');
+  document.querySelectorAll('header[inert],main[inert],footer[inert]').forEach(element=>element.removeAttribute('inert'));
+  $('#gate').classList.add('x');
+  $('#hero').focus({preventScroll:true});
+  $('#gate').setAttribute('aria-hidden','true');
+  setTimeout(()=>$('#gate').remove(),1800);
+  const t0=performance.now();
+  (function f(n){
+    const p=Math.min(1,(n-t0)/4000),e=1-Math.pow(1-p,3);
+    $('#yr').textContent=Math.round(now.getFullYear()-(now.getFullYear()-birthYear)*e);
+    if(p<1)requestAnimationFrame(f);
+    else{$('#yr').classList.add('l');$('#hero').classList.add('on')}
+  })(t0);
+};
+
+/* ===== DATE MATH ===== */
+$('#sub').textContent=daysUntilBirthday===0
+  ?'Today you turn '+age+'. Happy birthday, my love!'
+  :'The day you arrived, '+C.her+'. You turn '+upcomingAge+' in '+daysUntilBirthday+' day'+(daysUntilBirthday===1?'':'s')+'.';
+
+/* ===== NUMBERS ===== */
+const NM=[
+  [days,'days of you on this Earth',''],
+  [days*24,'hours of you, ticking forward',''],
+  [Math.round(days*100800),'heartbeats (approx., at 70/min)',''],
+  [Math.floor(days/29.53),'approximate lunar cycles since you arrived',''],
+  [Math.round((now-b)/31557600000*940e6/1e6)/1000,'billion km travelled around the Sun',''],
+  [0,'seconds of your life, counting live','live'],
+  [days*24*60*16,'breaths (approx., at 16/min)',''],
+  [days*8,'hours asleep (approx., at 8 hours/day)','']
+];
+$('#nm').innerHTML=NM.map((n,i)=>`<div class="card"><div class="num" data-i="${i}">0</div><div class="sm">${n[1]}</div></div>`).join('');
+
+function cu(el,v,dec){
+  const t0=performance.now();
+  (function f(n){const p=Math.min(1,(n-t0)/2400);el.textContent=(v*p).toLocaleString(undefined,{maximumFractionDigits:dec});if(p<1)requestAnimationFrame(f)})(t0);
+}
+let cnt=0;
+function nums(){
+  document.querySelectorAll('.num[data-i]').forEach(e=>{
+    const i=+e.dataset.i;if(i===5)return;cu(e,NM[i][0],i===4?1:0);
+  });
+  setInterval(()=>$('.num[data-i="5"]').textContent=Math.floor((Date.now()-b)/1000).toLocaleString(),1000);
+}
+
+/* ===== CONTENT ===== */
+function renderPersonalCards(selector,entries,eyebrow){
+  const container=$(selector);
+  entries.forEach((entry,index)=>{
+    const card=document.createElement('article');
+    card.className='card';
+    const label=document.createElement('span');
+    label.className='chapter-label';
+    label.textContent=eyebrow+' · '+String(index+1).padStart(2,'0');
+    const title=document.createElement('b');
+    title.textContent=entry[0];
+    const text=document.createElement('p');
+    text.className='sm';
+    text.textContent=entry[1];
+    card.append(label,title,text);
+    container.append(card);
+  });
+}
+renderPersonalCards('#adore-cards',C.adored,'I love');
+renderPersonalCards('#memory-cards',C.memories,'For us');
+
+const ex=C.exact;
+$('#ws').textContent=ex?'The real reading for '+C.city+' that day.':'Typical December conditions in '+C.city+'—seasonal context, not a verified reading for your birth date.';
+$('#hi').textContent=ex?ex.hi:'~19° / ~7°';
+$('#wd').textContent=ex?ex.desc:'A typical December pattern rather than a verified 11 December 2003 observation: mild afternoons, cooler evenings, and winter rain possible near the Atlas.';
+
+const tl=(el,a)=>$(el).innerHTML=a.map((x,i)=>`<li style="transition-delay:${i*.14}s"><b>${x[0]}</b><br>${x[1]}</li>`).join('');
+
+tl('#ma',[
+  ["3 December","US Secretary of State Colin Powell visited Morocco and met King Mohammed VI in Marrakech — a signal of Morocco's rising international importance."],
+  ["8 December","Spain and Morocco held a high-level diplomatic summit in Marrakech, repairing relations after a tense year."],
+  ["11 December","You arrived. Morocco suddenly had its most important citizen."],
+  ["Mid-December","The new Family Code (Moudawwana), a landmark reform for women's rights announced by King Mohammed VI in October, moved through parliament — shaping the country you would grow up in."],
+  ["December","An Equity and Reconciliation Commission was approved — a historic reckoning with the past, as Morocco looked toward a fairer future."],
+  ["17 December","The King received the architects of the Geneva peace initiative. Morocco was becoming a voice of reason in a turbulent world."],
+]);
+
+tl('#wo',[
+  ["8 December","Mick Jagger was awarded a knighthood, becoming Sir Mick. Rock and roll met royalty."],
+  ["10 December","Iranian lawyer Shirin Ebadi received the Nobel Peace Prize in Oslo — the first Muslim woman to win it."],
+  ["11 December","You were born. The world's most important event of the week."],
+  ["13 December","'Hey Ya!' by OutKast remained at No. 1 — the soundtrack to your first week."],
+  ["17 December","The Lord of the Rings: The Return of the King opened globally and went on to win 11 Academy Awards."],
+]);
+
+$('#fc').innerHTML=[
+  ["Skype","Aug 2003","Free video calls across the world began the same year you did. You've never known a world without them."],
+  ["MySpace","Aug 2003","The first big social network — a year before Facebook changed everything."],
+  ["LinkedIn","May 2003","Your professional future had a home online before you could read."],
+  ["WordPress","May 2003","Half the internet runs on it today. It was born curious, like you."],
+  ["iTunes Store","Apr 2003","Songs at \$0.99 began changing music forever."],
+  ["Tesla","Jul 2003","Elon Musk co-founded it the summer you were on your way. Electric futures were being imagined."],
+  ["Finding Nemo","May 2003","'Just keep swimming.' You both turn 23 this year."],
+  ["Pirates of the Caribbean","Jul 2003","Captain Jack Sparrow set sail the same year. Adventure was in the air."],
+  ["Mars Rovers","Summer 2003","Spirit and Opportunity launched toward the red planet — born in your year."],
+].map(x=>`<button class="fl"><div class="fi"><div class="fa"><b>${x[0]}</b><span class="sm">${x[1]} · tap to flip</span></div><div class="fb">${x[2]}</div></div></button>`).join('');
+document.querySelectorAll('.fl').forEach(f=>f.onclick=()=>f.classList.toggle('f'));
+
+/* ===== TIME MACHINE ===== */
+const TM={
+  2003:"You arrive. The world gets better.",
+  2004:"Facebook launches. Two rovers land on Mars. Your first full year.",
+  2005:"YouTube is born. You can't watch it yet — but it's waiting for you.",
+  2006:"Twitter launches. The world gets shorter attention spans.",
+  2007:"The first iPhone appears. Everything changes.",
+  2008:"Spotify launches. Morocco and the world keep turning.",
+  2009:"Your first memories start forming, somewhere between games and dreams.",
+  2010:"Instagram launches. The age of the image begins.",
+  2011:"The Arab Spring. Morocco's King promises reforms.",
+  2012:"Curiosity lands on Mars. London hosts the Olympics. CRISPR is discovered.",
+  2013:"Nelson Mandela passes. The world mourns and remembers.",
+  2014:"Morocco is 11 years old. So are you.",
+  2015:"Pluto gets its first close-up. You're 12 and discovering your own universe.",
+  2016:"Brexit. Trump. The world turns upside down. You remain remarkable.",
+  2017:"You begin high school, more or less. The future looms, exciting.",
+  2018:"Morocco's Atlas Lions play the World Cup in Russia. Proud.",
+  2019:"COVID hasn't happened yet. The last normal year.",
+  2020:"The world stays home. You learn to exist in a smaller space and find that you are enough.",
+  2021:"The Tokyo Olympics finally happen. Hope, deferred but not denied.",
+  2022:"The Atlas Lions reach the World Cup semi-final. ChatGPT arrives. History accelerates.",
+  2023:"You study harder. Morocco rebuilds after the earthquake. Strength everywhere.",
+  2024:"Paris hosts the Olympics. AlphaFold wins the Nobel Prize. AI is rewriting science.",
+  2025:"You're 22. Medical school is real. The world keeps needing people like you.",
+  2026:"You turn 23. The World Cup comes to North America; Morocco is a 2030 co-host. Everything is ahead of you.",
+};
+function tm(y){
+  const k=Math.max(...Object.keys(TM).filter(k=>k<=y));
+  $('#ty').textContent=y;
+  $('#ta').textContent='You are '+(y-2003)+' year'+(y-2003===1?'':'s')+' old'+(y===2003?' · Day one':'');
+  $('#tt').textContent=TM[k];
+}
+$('#rg').max=now.getFullYear();
+$('#slider-end-year').textContent=now.getFullYear();
+const yearSlider=$('#rg'),yearBack=$('#year-back'),yearForward=$('#year-forward');
+function setTimeMachineYear(year){
+  yearSlider.value=Math.max(+yearSlider.min,Math.min(+yearSlider.max,year));
+  const selectedYear=+yearSlider.value;
+  tm(selectedYear);
+  yearBack.disabled=selectedYear<=+yearSlider.min;
+  yearForward.disabled=selectedYear>=+yearSlider.max;
+}
+yearSlider.oninput=e=>setTimeMachineYear(+e.target.value);
+yearBack.onclick=()=>setTimeMachineYear(+yearSlider.value-1);
+yearForward.onclick=()=>setTimeMachineYear(+yearSlider.value+1);
+setTimeMachineYear(+yearSlider.value);
+
+/* ===== STARS BORN ===== */
+const portraits={
+  'Robert Koch':'person-robert-koch.jpg',
+  'Hector Berlioz':'person-hector-berlioz.jpg',
+  'Naguib Mahfouz':'person-naguib-mahfouz.jpg',
+  'Rita Moreno':'person-rita-moreno.jpg',
+  'Brenda Lee':'person-brenda-lee.jpg',
+  'Jermaine Jackson':'person-jermaine-jackson.jpg',
+  'Nikki Sixx':'person-nikki-sixx.jpg',
+  'Rider Strong':'person-rider-strong.jpg',
+  'Hailee Steinfeld':'person-hailee-steinfeld.jpg'
+};
+$('#sb').innerHTML=[
+  [1843,'Robert Koch','Discovered the tuberculosis bacterium and won the Nobel Prize in Medicine. A scientist-doctor born on your day.',1],
+  [1803,'Hector Berlioz','French Romantic composer of the Symphonie fantastique — a visionary who heard music others couldn’t imagine.'],
+  [1911,'Naguib Mahfouz','Egyptian Nobel Prize-winning novelist — the first Arabic-language writer to win Literature. Words as medicine for the soul.'],
+  [1931,'Rita Moreno','One of the very few to win an Emmy, Grammy, Oscar, and Tony — the EGOT. Born to perform.'],
+  [1944,'Brenda Lee','Her voice made a Christmas classic. December 11 knows how to make stars.'],
+  [1954,'Jermaine Jackson','Singer, member of the legendary Jackson 5.'],
+  [1958,'Nikki Sixx','Bassist and co-founder of Mötley Crüe — born with music in his veins.'],
+  [1979,'Rider Strong','Actor from Boy Meets World — TV royalty of the 90s.'],
+  [1996,'Hailee Steinfeld','Oscar-nominated actress and singer. Talented beyond measure, like someone else I know.'],
+].map(x=>{
+  return `<article class="card person-card${x[3]?' hl':''}">
+    <img class="portrait" src="${portraits[x[1]]}" alt="Portrait of ${x[1]}" loading="lazy">
+    <div class="person-content"><span class="yb">${x[0]}</span><br><b>${x[1]}</b><br><span class="sm">${x[2]}</span>
+    </div>
+  </article>`;
+}).join('');
+
+/* ===== ORION ===== */
+const OR=[
+  ['Betelgeuse',30,15,550,'A red supergiant — one of the largest known stars. It could explode as a supernova visible in daylight.'],
+  ['Bellatrix',70,20,250,'The Amazon star — the third brightest in Orion. A warrior.'],
+  ['Mintaka',60,46,1200,"The belt's westernmost star — almost exactly on the celestial equator."],
+  ['Alnilam',50,49,2000,'The brightest belt star — a blue supergiant 100,000× brighter than our Sun.'],
+  ['Alnitak',40,52,1260,'Lies next to the Flame Nebula and the Horsehead Nebula.'],
+  ['Saiph',35,85,650,"The hunter's knee — a blue supergiant whose light you see tonight left home in 1353."],
+  ['Rigel',72,82,860,'A blue-white supergiant, brighter than 100,000 Suns. The brightest star in Orion.'],
+];
+const O_LABELS=[[34,12],[74,16],[64,42],[27,44],[43,61],[39,83],[75,79]];
+const OL=[[0,1],[0,4],[1,2],[2,3],[3,4],[4,5],[2,6]];
+
+/* Add star background dots to SVG */
+const svgNS='http://www.w3.org/2000/svg';
+const orSvg=$('#or');
+for(let i=0;i<80;i++){
+  const c=document.createElementNS(svgNS,'circle');
+  c.setAttribute('cx',Math.random()*100);c.setAttribute('cy',Math.random()*100);
+  c.setAttribute('r',Math.random()*0.4+0.1);c.setAttribute('fill','#ffffff');c.setAttribute('opacity',Math.random()*0.6+0.1);
+  orSvg.appendChild(c);
+}
+$('#or').innerHTML+=(orSvg.innerHTML||'')+OL.map(l=>`<line x1="${OR[l[0]][1]}" y1="${OR[l[0]][2]}" x2="${OR[l[1]][1]}" y2="${OR[l[1]][2]}"/>`).join('')+OR.map((s,i)=>`<circle data-i="${i}" cx="${s[1]}" cy="${s[2]}" r="${i===0||i===6?3.6:3}"/><text x="${O_LABELS[i][0]}" y="${O_LABELS[i][1]}">${s[0]}</text>`).join('');
+document.querySelectorAll('#or circle[data-i]').forEach(c=>c.onclick=()=>{
+  document.querySelectorAll('#or circle[data-i]').forEach(x=>x.classList.remove('s'));
+  c.classList.add('s');const s=OR[c.dataset.i];
+  $('#oi').innerHTML=`<b style="color:var(--gold)">${s[0]}</b> · about ${s[3]} light-years away<br><span class="sm">${s[4]} The light that reached you on your birth night left that star around the year ${2003-s[3]}.</span>`;
+});
+
+/* ===== MEDICINE TIMELINE ===== */
+tl('#md',[
+  ['Mar 2003','WHO issued a global alert for SARS. By July the outbreak was contained — the new coronavirus had been identified. A preview of things to come.'],
+  ['Apr 2003','The Human Genome Project declared complete — 3 billion letters of human DNA, read for the first time. The map of life, finished months before you arrived.'],
+  ['Dec 2003','The Nobel Prize in Medicine was awarded for MRI invention — the day before your birth.'],
+  ['2003','The first HIV fusion inhibitor and gefitinib (a targeted cancer drug) reached patients.'],
+  ['2006','The HPV vaccine arrived. Shinya Yamanaka reprogrammed ordinary cells into stem cells.'],
+  ['2012','CRISPR shown to be a programmable gene-editing tool — later a Nobel Prize.'],
+  ['2013','Sofosbuvir made hepatitis C curable for most patients.'],
+  ['2017','First CAR-T cell therapy: a patient\'s own immune cells reprogrammed as cancer fighters.'],
+  ['2019','First Ebola vaccine approved.'],
+  ['2020','First mRNA vaccines against COVID-19 authorised — later a Nobel Prize.'],
+  ['2021','WHO recommended the first malaria vaccine.'],
+  ['Dec 2023','First CRISPR therapy (for sickle-cell disease) approved.'],
+  ['2024','AlphaFold, predicting protein structures, earned the Nobel Prize in Chemistry.'],
+  ['Soon','Your chapter, Doctor. ♥'],
+]);
+
+/* ===== ECG ===== */
+const ek=$('#ec'),eg=ek.getContext('2d'),EY=new Array(400).fill(0.5);
+(function e(t){
+  const ph=(t%830)/830,g=(m,s)=>Math.exp(-Math.pow((ph-m)/s,2));
+  const y=0.5-(0.07*g(0.15,0.04)-0.1*g(0.27,0.012)+0.5*g(0.3,0.014)-0.14*g(0.33,0.012)+0.13*g(0.55,0.06));
+  EY.push(y);EY.shift();
+  ek.width=ek.clientWidth||800;
+  eg.fillStyle='#021a10';eg.fillRect(0,0,ek.width,150);
+  eg.strokeStyle='#0a3a22';eg.lineWidth=1;
+  for(let i=0;i<ek.width;i+=40){eg.beginPath();eg.moveTo(i,0);eg.lineTo(i,150);eg.stroke()}
+  eg.strokeStyle='#3dff9a';eg.shadowColor='#3dff9a';eg.shadowBlur=12;eg.lineWidth=2.5;eg.beginPath();
+  EY.forEach((v,i)=>i?eg.lineTo(i*(ek.width/EY.length),v*130+10):eg.moveTo(0,v*130+10));eg.stroke();
+  eg.shadowBlur=0;eg.fillStyle='#3dff9a';eg.font='600 18px Inter,sans-serif';eg.fillText('72 bpm  ♥',20,30);
+  requestAnimationFrame(e);
+})(0);
+
+/* ===== CANDLES ===== */
+let left=upcomingAge;
+$('#cd').innerHTML=Array.from({length:upcomingAge},(_,i)=>'<button class="c" type="button" aria-label="Blow out candle '+(i+1)+'"></button>').join('');
+document.querySelectorAll('.c').forEach(c=>c.onclick=()=>{
+  if(c.classList.contains('o'))return;
+  c.classList.add('o');
+  if(--left===0){$('#wm').textContent=C.wish;boom()}
+});
+
+/* ===== LETTER TYPEWRITER ===== */
+let typed=0;
+function type(){
+  if(typed)return;typed=1;let i=0;const el=$('#lt');
+  (function f(){el.textContent=C.letter.slice(0,++i);if(i<C.letter.length)setTimeout(f,30)})();
+}
+
+$('#ft').textContent='Made with love by '+C.me+' ♥';
+
+/* ===== INTERSECTION OBSERVER ===== */
+const io=new IntersectionObserver(e=>e.forEach(x=>{
+  if(x.isIntersecting&&!x.target.classList.contains('on')){
+    x.target.classList.add('on');
+    if(x.target.querySelector('#nm'))nums();
+    if(x.target.id==='ls')type();
+  }
+}),{threshold:0});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+
+/* ===== STARFIELD BACKGROUND ===== */
+const bg=$('#bg'),bx=bg.getContext('2d');let W,H,ST=[];
+function rs(){W=bg.width=innerWidth;H=bg.height=innerHeight;ST=Array.from({length:200},()=>({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+0.2,p:Math.random()*6,d:Math.random()*0.6+0.1}))}
+addEventListener('resize',rs);rs();
+
+/* ===== ANIMATED BACKGROUND ===== */
+(function v(){
+  requestAnimationFrame(v);
+  $('#sp').style.width=(scrollY/((document.body.scrollHeight-innerHeight)||1)*100)+'%';
+  /* Starfield */
+  bx.clearRect(0,0,W,H);
+  const sy=scrollY;
+  ST.forEach(s=>{
+    const yy=((s.y-sy*s.d)%H+H)%H;
+    bx.globalAlpha=0.25+0.65*Math.abs(Math.sin(Date.now()/900+s.p));
+    bx.fillStyle='#fff';bx.beginPath();bx.arc(s.x,yy,s.r,0,7);bx.fill();
+  });
+  /* Shooting stars */
+  if(Math.random()<0.003)window._ss=(window._ss||[]).concat({x:Math.random()*W,y:Math.random()*H*0.5,l:60});
+  window._ss=(window._ss||[]).filter(s=>s.l>0);
+  (window._ss||[]).forEach(s=>{s.x+=10;s.y+=4;s.l--;bx.globalAlpha=s.l/60;bx.strokeStyle='#f0c040';bx.lineWidth=1.5;bx.beginPath();bx.moveTo(s.x,s.y);bx.lineTo(s.x-45,s.y-20);bx.stroke()});
+  bx.globalAlpha=1;
+  /* Weather scene */
+  const wc=$('#wc'),wctx=wc?wc.getContext('2d'):null;
+  if(wctx){
+    const w=wc.width,h=wc.height,t=Date.now();
+    const grd=wctx.createLinearGradient(0,0,0,h);grd.addColorStop(0,'#241936');grd.addColorStop(0.48,'#99576a');grd.addColorStop(1,'#e5a56e');
+    wctx.fillStyle=grd;wctx.fillRect(0,0,w,h);
+    const sx=w*0.5,sy2=h*0.43+Math.sin(t/4000)*4;
+    const gr=wctx.createRadialGradient(sx,sy2,5,sx,sy2,w*0.2);
+    gr.addColorStop(0,'#fff2c4');gr.addColorStop(0.28,'#edaa72');gr.addColorStop(1,'transparent');
+    wctx.fillStyle=gr;wctx.fillRect(0,0,w,h);
+    /* Distant High Atlas ridgeline */
+    const ridge=(points,color)=>{
+      wctx.beginPath();wctx.moveTo(points[0][0]*w,points[0][1]*h);
+      points.slice(1).forEach(p=>wctx.lineTo(p[0]*w,p[1]*h));
+      wctx.lineTo(w,h);wctx.lineTo(0,h);wctx.closePath();
+      wctx.fillStyle=color;wctx.fill();
+    };
+    ridge([[0,.69],[.11,.58],[.18,.65],[.31,.48],[.41,.63],[.53,.51],[.64,.67],[.76,.53],[.87,.63],[1,.49]],'#493249');
+    ridge([[0,.74],[.12,.65],[.23,.7],[.37,.59],[.5,.72],[.64,.6],[.76,.71],[.89,.61],[1,.69]],'#684253');
+    /* Warm city lights and low medina rooftops */
+    wctx.fillStyle='#c47c5d';
+    for(let i=0;i<16;i++){
+      const x=i*w/16,top=h*(.77+Math.sin(i*2.7)*.035);
+      wctx.fillRect(x,top,w/16+1,h-top);
+    }
+    wctx.fillStyle='#8c4f4e';
+    wctx.fillRect(0,h*.84,w,h*.16);
+    /* Koutoubia-inspired minaret silhouette */
+    const mx=w*.73,mw=w*.032,base=h*.82,top=h*.48;
+    wctx.fillStyle='#f0bd83';
+    wctx.fillRect(mx-mw/2,top+mw, mw,base-top-mw);
+    wctx.beginPath();wctx.moveTo(mx-mw*.72,top+mw);wctx.lineTo(mx,top);wctx.lineTo(mx+mw*.72,top+mw);wctx.closePath();wctx.fill();
+    wctx.fillStyle='#7c4350';
+    wctx.fillRect(mx-mw*.2,top+mw*2,mw*.4,base-top-mw*2);
+    /* Palm silhouettes */
+    [0.12,.91].forEach((px,index)=>{
+      const x=w*px,y=h*.8,lean=index===0?1:-1;
+      wctx.strokeStyle='#39263b';wctx.lineWidth=Math.max(2,w*.006);
+      wctx.beginPath();wctx.moveTo(x,y);wctx.quadraticCurveTo(x+lean*w*.018,y-h*.19,x+lean*w*.012,y-h*.31);wctx.stroke();
+      wctx.fillStyle='#39263b';
+      for(let frond=-3;frond<=3;frond++){
+        wctx.beginPath();wctx.ellipse(x+lean*w*.012+frond*w*.012,y-h*.31+Math.abs(frond)*h*.012,w*.045,h*.009,frond*.17,0,Math.PI*2);wctx.fill();
+      }
+    });
+    /* moon */
+    const mc=$('#mc'),mctx=mc?mc.getContext('2d'):null;
+    if(mctx&&!window._moonDone){
+      window._moonDone=1;
+      const r=48,mx=60,my=60;
+      mctx.shadowColor='#fff3c4';mctx.shadowBlur=22;
+      mctx.fillStyle='#1c1838';mctx.beginPath();mctx.arc(mx,my,r,0,7);mctx.fill();
+      mctx.fillStyle='#fff3c4';mctx.beginPath();mctx.arc(mx,my,r,Math.PI/2,Math.PI*1.5);mctx.ellipse(mx,my,r*0.84,r,0,-Math.PI/2,Math.PI/2);mctx.fill();
+      mctx.shadowBlur=0;mctx.fillStyle='#e8d9a099';
+      [[42,46,7],[50,72,9],[36,78,4]].forEach(p=>{mctx.beginPath();mctx.arc(p[0],p[1],p[2],0,7);mctx.fill()});
+    }
+  }
+})();
+
+/* ===== PARTICLES ===== */
+setInterval(()=>{
+  if(document.querySelectorAll('.fe').length>12)return;
+  const s=document.createElement('span');s.className='fe';
+  s.textContent=['\u2605','\u2766','\u2665','\u2764','\u2756','\u2714','\u271A','\u2663','\u2660','\u2767','\u273F'][Math.random()*11|0];
+  s.style.left=Math.random()*100+'vw';s.style.fontSize=(16+Math.random()*22)+'px';
+  s.style.animationDuration=(8+Math.random()*7)+'s';
+  document.body.appendChild(s);setTimeout(()=>s.remove(),15000);
+},900);
+
+let lt2=0;
+addEventListener('pointermove',e=>{
+  const n=Date.now();if(n-lt2<50)return;lt2=n;
+  const s=document.createElement('span');s.className='sp2';s.textContent='✦';
+  s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+  s.style.color=`hsl(${Math.random()*40+25},100%,65%)`;
+  document.body.appendChild(s);setTimeout(()=>s.remove(),900);
+});
+
+addEventListener('pointerdown',e=>{
+  for(let i=0;i<6;i++){
+    const s=document.createElement('span');s.className='sp2 hb';s.textContent='♥';
+    s.style.left=e.clientX+'px';s.style.top=e.clientY+'px';
+    s.style.setProperty('--dx',(Math.random()-.5)*130+'px');
+    s.style.setProperty('--dy',(-Math.random()*130-20)+'px');
+    document.body.appendChild(s);setTimeout(()=>s.remove(),950);
+  }
+});
+
+/* ===== CONFETTI ===== */
+const cfEl=$('#cf'),cx=cfEl.getContext('2d');let PC=[];
+function boom(){
+  cfEl.width=innerWidth;cfEl.height=innerHeight;
+  for(let i=0;i<300;i++)PC.push({
+    x:innerWidth/2,y:innerHeight*0.65,
+    vx:(Math.random()-.5)*18,vy:-Math.random()*20-5,
+    c:`hsl(${[35,15,340,200,45][Math.random()*5|0]},85%,${50+Math.random()*25}%)`,
+    r:Math.random()*7,l:220
+  });
+  (function f(){cx.clearRect(0,0,cfEl.width,cfEl.height);PC=PC.filter(p=>p.l>0);PC.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=0.4;p.l--;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.r+4,p.r)});if(PC.length)requestAnimationFrame(f)})()
+}
+cfEl.width=innerWidth;
+</script>
+</body>
+</html>
