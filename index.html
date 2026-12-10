@@ -385,7 +385,7 @@ body::before{opacity:.13;mix-blend-mode:screen}
 .person-card .portrait{display:block;width:100%;height:230px;object-fit:cover;object-position:center 25%}
 .person-card .person-content{padding:22px}
 .film-card .film-art{
-  display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:contain;
+  display:block;width:100%;height:auto;
   margin-bottom:18px;border:1px solid #e7b87455;border-radius:10px;
 }
 .historical-photo-card{margin:24px 0}
@@ -1268,7 +1268,7 @@ const io=new IntersectionObserver(e=>e.forEach(x=>{
     if(x.target.querySelector('#nm'))nums();
     if(x.target.id==='ls')type();
   }
-}),{threshold:0.12});
+}),{threshold:0});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 
 /* ===== STARFIELD BACKGROUND ===== */
