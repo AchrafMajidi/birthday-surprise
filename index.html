@@ -237,7 +237,8 @@ h2{font-size:clamp(24px,5vw,46px);color:var(--sepia-dark)}
   box-shadow:0 0 25px #ffb703,0 0 50px #ff880066;
   animation:fk .35s infinite alternate;transform-origin:bottom;
 }
-.c.o::before{display:none}
+.c.o::before{animation:flame-out .35s forwards}
+@keyframes flame-out{to{opacity:0;transform:scale(.2);box-shadow:none}}
 @keyframes fk{to{transform:scale(1.15,.88) rotate(5deg)}}
 
 /* ===== TIME SLIDER ===== */
@@ -507,6 +508,9 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
 .slider-step:hover:not(:disabled){background:#e77b9b33;border-color:var(--gold-light);transform:translateY(-2px)}
 .slider-step:focus-visible{outline:2px solid var(--gold-light);outline-offset:3px}
 .slider-step:disabled{opacity:.4;cursor:not-allowed}
+.blow-controls{display:flex;justify-content:center;margin:16px 0}
+#blow-candles{width:auto;padding:0 20px;font-size:1em}
+#blow-status{text-align:center;min-height:2em}
 #ty{color:var(--gold-light)!important}
 .c{background:linear-gradient(90deg,#a84166,#ffabc2,#a84166);border-radius:8px}
 .c::before{background:radial-gradient(#fff 8%,#ffe2ae 48%,#ff7b5c);box-shadow:0 0 25px #ffe2ae,0 0 55px #ff7b5c55}
@@ -911,8 +915,12 @@ footer{background:#0d0812;color:#d7c2d0;border-color:#e7b87444}
     <span class="ribbon" style="background:var(--gold);color:#1a0a04">The birthday wish</span>
     <span class="chapter-label">Make a Wish</span>
     <h2 id="candle-title">Candles</h2>
-    <p class="subtitle" style="color:#c8a870">Tap every candle to blow them out — one for each beautiful year.</p>
+    <p class="subtitle" style="color:#c8a870">Tap the candles, or enable the microphone and gently blow toward it. Blowing is detected by sound, so loud noises may also put out the flames. Audio is processed on your device, never recorded or uploaded.</p>
     <div class="cd" id="cd"></div>
+    <div class="blow-controls">
+      <button class="slider-step" id="blow-candles" type="button" aria-pressed="false">Enable blowing 🎤</button>
+    </div>
+    <p class="sm" id="blow-status" role="status" aria-live="polite">Music pauses while listening. You can restart it using the music controls.</p>
     <div class="pf" id="wm" style="font-size:1.3em;color:var(--gold-light);font-style:italic;margin-top:20px;text-shadow:0 0 20px #c8960c66"></div>
   </div>
 </section>
@@ -1249,11 +1257,104 @@ const ek=$('#ec'),eg=ek.getContext('2d'),EY=new Array(400).fill(0.5);
 /* ===== CANDLES ===== */
 let left=upcomingAge;
 $('#cd').innerHTML=Array.from({length:upcomingAge},(_,i)=>'<button class="c" type="button" aria-label="Blow out candle '+(i+1)+'"></button>').join('');
-document.querySelectorAll('.c').forEach(c=>c.onclick=()=>{
+const blowButton=$('#blow-candles'),blowStatus=$('#blow-status');
+let blowSession=null;
+function stopBlowing(message){
+  const session=blowSession;
+  blowSession=null;
+  blowButton.textContent='Enable blowing 🎤';
+  blowButton.setAttribute('aria-pressed','false');
+  blowButton.disabled=left===0;
+  if(message)blowStatus.textContent=message;
+  if(!session)return;
+  cancelAnimationFrame(session.frame);
+  clearTimeout(session.timeout);
+  if(session.stream)session.stream.getTracks().forEach(track=>track.stop());
+  if(session.source)session.source.disconnect();
+  if(session.context.state!=='closed')session.context.close().catch(error=>{
+    console.error('Microphone audio cleanup failed:',error);
+    blowStatus.textContent='Could not close the audio processor. Microphone tracks have been stopped.';
+  });
+}
+function extinguishCandle(c){
   if(c.classList.contains('o'))return;
   c.classList.add('o');
-  if(--left===0){$('#wm').textContent=C.wish;boom()}
+  if(--left===0){
+    stopBlowing('All candles are out! Microphone stopped.');
+    $('#wm').textContent=C.wish;boom();
+  }
+}
+document.querySelectorAll('.c').forEach(c=>c.onclick=()=>extinguishCandle(c));
+blowButton.onclick=async()=>{
+  if(blowSession){stopBlowing('Microphone stopped. You can still tap the candles.');return}
+  if(left===0)return;
+  const AudioContextClass=window.AudioContext||window.webkitAudioContext;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!AudioContextClass){
+    blowStatus.textContent='Microphone blowing is unavailable in this browser. Open the HTTPS link in Chrome, or tap the candles.';
+    return;
+  }
+  let session;
+  try{
+    session={context:new AudioContextClass(),stream:null,source:null,frame:0,timeout:0};
+    blowSession=session;
+    blowButton.textContent='Stop listening';
+    blowButton.setAttribute('aria-pressed','true');
+    blowStatus.textContent='Allow microphone access to enable blowing. Tap Stop listening to cancel.';
+    song.pause();
+    await session.context.resume();
+    if(blowSession!==session)return;
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    if(blowSession!==session){stream.getTracks().forEach(track=>track.stop());return}
+    session.stream=stream;
+    const analyser=session.context.createAnalyser();
+    analyser.fftSize=2048;
+    session.source=session.context.createMediaStreamSource(stream);
+    session.source.connect(analyser);
+    const samples=new Float32Array(analyser.fftSize);
+    const frequencies=new Uint8Array(analyser.frequencyBinCount);
+    const highStart=Math.ceil(1000*analyser.fftSize/session.context.sampleRate);
+    let sustainedSince=null;
+    blowStatus.textContent='Listening: gently blow toward the microphone. Listening stops after 20 seconds.';
+    session.timeout=setTimeout(()=>stopBlowing('Listening timed out. Try again, or tap the candles.'),20000);
+    stream.getAudioTracks().forEach(track=>track.addEventListener('ended',()=>{
+      if(blowSession===session)stopBlowing('Microphone disconnected. Try again, or tap the candles.');
+    }));
+    function detectBlow(time){
+      if(blowSession!==session)return;
+      analyser.getFloatTimeDomainData(samples);
+      analyser.getByteFrequencyData(frequencies);
+      const rms=Math.sqrt(samples.reduce((sum,value)=>sum+value*value,0)/samples.length);
+      let total=0,high=0;
+      frequencies.forEach((value,index)=>{total+=value*value;if(index>=highStart)high+=value*value});
+      // Require sustained broadband noise rather than a single click or low hum.
+      if(rms>.035&&total>0&&high/total>.15){
+        if(sustainedSince===null)sustainedSince=time;
+        if(time-sustainedSince>=180){
+          document.querySelectorAll('.c:not(.o)').forEach(extinguishCandle);
+          return;
+        }
+      }else sustainedSince=null;
+      session.frame=requestAnimationFrame(detectBlow);
+    }
+    session.frame=requestAnimationFrame(detectBlow);
+  }catch(error){
+    if(session&&blowSession!==session)return;
+    console.error('Candle microphone failed:',error);
+    stopBlowing(error.name==='NotAllowedError'
+      ?'Microphone permission was denied. You can still tap the candles.'
+      :'Microphone could not start. Try again, or tap the candles.');
+  }
+};
+song.addEventListener('play',()=>{
+  if(document.hidden)song.pause();
+  else if(blowSession)stopBlowing('Microphone stopped because music was started. Tap the candles or enable blowing again.');
 });
+function stopPageAudio(){
+  song.pause();
+  stopBlowing('Microphone stopped. Enable blowing again when you return.');
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPageAudio()});
+addEventListener('pagehide',stopPageAudio);
 
 /* ===== LETTER TYPEWRITER ===== */
 let typed=0;
